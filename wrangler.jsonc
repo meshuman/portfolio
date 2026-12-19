@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers static assets (the current recommended way to host a static Astro site).
+  // Deploy:  npm run build && npx wrangler deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "suman-baral-portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /about serves about.html; /about/ redirects to /about (matches trailingSlash: 'never').
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

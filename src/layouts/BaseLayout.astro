@@ -1,0 +1,115 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../data/site';
+import { buildDate } from '../data/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  h1Crumb?: string;       // label for the breadcrumb trail (inner pages)
+  crumbs?: { label: string; href?: string }[];
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  ogType?: 'website' | 'article' | 'profile';
+  published?: Date;
+  modified?: Date;
+  image?: string;
+  noindex?: boolean;
+}
+const { title, description, crumbs, schema, ogType = 'website', published, modified, image, noindex = false } = Astro.props;
+const path = Astro.url.pathname === '/' ? '' : Astro.url.pathname.replace(/\/$/, '');
+const canonical = `${SITE.url}${path}`;
+const ogImage = image ? (image.startsWith('http') ? image : `${SITE.url}${image}`) : `${SITE.url}/images/og-default.png`;
+const dateModified = (modified ?? new Date(buildDate)).toISOString();
+
+const breadcrumbSchema = crumbs && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ label: 'Home', href: '/' }, ...crumbs].map((c, i, arr) => ({
+    '@type': 'ListItem', position: i + 1, name: c.label,
+    item: `${SITE.url}${c.href ?? (i === arr.length - 1 ? path : '/')}`,
+  })),
+};
+const webPage = {
+  '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description,
+  inLanguage: 'en', isPartOf: { '@id': `${SITE.url}/#website` }, about: { '@type': 'Person', '@id': `${SITE.url}/#person`, name: SITE.name, url: SITE.url },
+  primaryImageOfPage: ogImage, dateModified,
+  ...(published ? { datePublished: published.toISOString() } : {}),
+};
+const schemas = [webPage, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : []), ...(breadcrumbSchema ? [breadcrumbSchema] : [])];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/images/brand/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:locale" content="en_GB" />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta property="og:updated_time" content={dateModified} />
+    <meta name="author" content={SITE.name} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary" />
+    <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={`${SITE.name}: Insights`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#14213d" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header currentPath={Astro.url.pathname} />
+    <main id="main">
+      {crumbs && <div class="wrap"><Breadcrumbs items={crumbs} /></div>}
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      // mobile menu
+      const menuBtn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const nav = document.getElementById('site-nav');
+      menuBtn?.addEventListener('click', () => {
+        const open = nav?.classList.toggle('is-open') ?? false;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+    </script>
+    <script>
+      // calm entrance for blocks marked .reveal
+      const blocks = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+        blocks.forEach((b) => io.observe(b));
+      } else blocks.forEach((b) => b.classList.add('is-in'));
+    </script>
+    <script>
+      // Touch devices: the grey images nearest the middle of the screen turn to full colour
+      if (window.matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+        const mid = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('is-mid', e.isIntersecting)), { rootMargin: '-38% -30% -38% -30%' });
+        document.querySelectorAll('.work, .logos li, .venture, .shot, .post').forEach((el) => mid.observe(el));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,213 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import MapArt from '../components/art/MapArt.astro';
+import DashArt from '../components/art/DashArt.astro';
+import NetArt from '../components/art/NetArt.astro';
+import Icon from '../components/Icon.astro';
+import Sectors from '../components/Sectors.astro';
+import Gallery from '../components/Gallery.astro';
+import PostCard from '../components/PostCard.astro';
+import Globe from '../components/art/Globe.astro';
+import { pillars, stats, clientLogos, clientsText } from '../data/site';
+import { personSchema, websiteSchema, istemLabSchema } from '../data/schema';
+
+const work = [
+  { Art: DashArt, img: '/images/photos/food-security-dashboard.webp', alt: 'Illustrative food security reporting dashboard with report cards. Altered for privacy.', meta: 'World Food Programme, Nepal · 2025–2026', title: 'Digital food security monitoring system', text: 'Government and programme data brought together, with indicators for food security, nutrition, livelihoods and climate.' },
+  { Art: MapArt, img: '/images/photos/satark.webp', alt: 'Satark, the central decision support system for disaster risk reduction and management in Nepal.', meta: 'RIMES · Satark, BIPAD Portal', title: 'National decision support system for disaster risk', text: 'As GIS Developer at RIMES, I worked on Nepal’s central platform that turns weather forecasts and hazard thresholds into impact forecasts.' },
+  { Art: NetArt, meta: 'I.STEM Lab', title: 'AI-first transformation of a 20+ person team', text: 'Research, product development and operations moved to AI-assisted workflows.' },
+];
+const icons = {
+  evidence: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 11.5l2-2.5 1.5 1.5L14 8"/></svg>',
+  people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg>',
+  teach: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg>',
+};
+const principles = [
+  { icon: 'evidence', title: 'Evidence before tools', text: 'Start with the problem and the data, then pick the technology.' },
+  { icon: 'people', title: 'People stay in charge', text: 'AI drafts and analyses; people decide and sign off.' },
+  { icon: 'teach', title: 'Teach what you practise', text: 'Everything I teach, my team uses first.' },
+];
+const latest = (await getCollection('insights')).sort((a, b) => +b.data.published - +a.data.published).slice(0, 3);
+---
+<BaseLayout
+  title="Suman Baral | Tech Entrepreneur, AI, Data and GIS"
+  description="Tech entrepreneur and founder of I.STEM Lab. AI training for business leaders, data systems and geospatial analysis in Nepal; 100+ trainings delivered."
+  schema={[personSchema, istemLabSchema, websiteSchema]}
+  ogType="profile"
+>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <h1 class="hero-h1">
+          <span class="sr-only">Namaste, I am Suman Baral, a tech entrepreneur, AI trainer, and data and GIS specialist in Lalitpur, Nepal, and the founder of I.STEM Lab.</span>
+          <span class="hero-h1__lead" aria-hidden="true"><span><em>Namaste,</em> I am</span></span>
+          <span class="typed" aria-hidden="true" data-roles='["Tech Entrepreneur","AI Trainer","Data &amp; GIS Specialist"]'><span class="typed__text">Tech Entrepreneur, AI Trainer and Data &amp; GIS Specialist</span><span class="typed__caret"></span></span>
+        </h1>
+        <p class="answer">I build AI-first products and turn data and maps into decisions your team can act on.</p>
+        <div class="hero-links">
+          <a class="btn" href="/contact">Start a conversation</a>
+          <a class="text-link" href="/ai-training">Explore AI training</a>
+        </div>
+        <p class="hero-trust"><span>What I do</span><span>AI training</span><span>Data systems</span><span>GIS and mapping</span><span>Venture building</span></p>
+      </div>
+      <div class="collage">
+        <div class="c-main"><img src="/images/hero-suman.webp" alt="Suman Baral, founder of I.STEM Lab, smiling in a beige blazer and a traditional Nepali topi." width="900" height="900" fetchpriority="high" /></div>
+        <div class="c-badge"><span class="c-badge__dot"></span>AI · Data · GIS</div>
+        <div class="c-sub"><img src="/images/hero-family.webp" alt="Suman Baral outdoors with his family." width="600" height="600" loading="eager" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="At a glance">
+    <div class="wrap stats__grid">
+      {stats.map((s) => <div class="stat"><div class="stat-figure">{s.figure}</div><p>{s.label}</p></div>)}
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap reveal">
+      <div class="head-row">
+        <div>
+          <span class="eyebrow">What I do</span>
+          <h2>Four areas of work</h2>
+        </div>
+        <p class="head-note">One practice, four ways to work with me.</p>
+      </div>
+      <div class="pillars">
+        {pillars.map((p) => (
+          <a class="pillar" href={p.href}>
+            <span class="pillar__icon"><Icon name={p.icon} size={30} /></span>
+            <span>
+              <span class="pillar__title">{p.title}</span>
+              <span class="pillar__text">{p.text}</span>
+              <span class="pillar__cta">{p.cta} <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--compact">
+    <div class="wrap reveal">
+      <div class="head-row">
+        <div>
+          <span class="eyebrow">Sectors</span>
+          <h2>Where I’ve worked</h2>
+        </div>
+        <a class="arrow-link" href="/about#sectors">Details</a>
+      </div>
+      <Sectors compact />
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap reveal">
+      <div class="head-row">
+        <div>
+          <span class="eyebrow">Selected work</span>
+          <h2>Systems people use to decide</h2>
+        </div>
+        <a class="arrow-link" href="/projects">All projects</a>
+      </div>
+      <div class="grid grid-3 work-grid">
+        {work.map(({ Art, img, alt, meta, title, text }) => (
+          <a class="work" href="/projects">
+            <span class="work__fig">{img ? <img src={img} alt={alt} width="1400" height="800" loading="lazy" /> : <Art />}</span>
+            <span class="work__body">
+              <span class="meta-line">{meta}</span>
+              <span class="work__title">{title}</span>
+              <span class="work__text">{text}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap reveal">
+      <span class="eyebrow">Trusted by</span>
+      <h2>Teams I’ve worked with</h2>
+      <ul class="logos">{clientLogos.map((l) => <li><img src={l.src} alt={l.name} width={l.w} height={l.h} loading="lazy" /></li>)}</ul>
+      <p class="logos-more"><span>Also</span>{clientsText.join(', ')}</p>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap reveal">
+      <div class="head-row">
+        <div>
+          <span class="eyebrow">Gallery</span>
+          <h2>Work, in pictures</h2>
+        </div>
+        <a class="arrow-link" href="/about#gallery">More photos</a>
+      </div>
+      <Gallery pick={['ai-training', 'police-training', 'satark', 'students-group', 'geo-map']} />
+    </div>
+  </section>
+
+  <section class="section band band--navy">
+    <div class="wrap why-grid reveal">
+      <div>
+        <span class="eyebrow">Why work with me</span>
+        <h2>I teach AI from daily practice</h2>
+        <p class="lead">At I.STEM Lab, a team of 20+ builds software with AI every day, and we now ship applications five times faster. Alongside that, I’ve spent years building data and mapping systems for WFP, the World Bank and a bilateral organization’s programmes.</p>
+        <blockquote class="pull">That taught me a rule I still use: AI is only as good as the data and the judgement behind it.</blockquote>
+        <a class="arrow-link" href="/about">More about me</a>
+      </div>
+      <Globe />
+    </div>
+    <div class="wrap principles">
+      {principles.map((p) => (
+        <div>
+          <span class="principle-icon" set:html={icons[p.icon as keyof typeof icons]} />
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {latest.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="head-row">
+          <div>
+            <span class="eyebrow">Latest from Insights</span>
+            <h2>Practical articles, no hype</h2>
+          </div>
+          <a class="arrow-link" href="/insights">All articles</a>
+        </div>
+        <div class="posts">{latest.map((a) => <PostCard post={a} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand />
+
+  <script>
+    // Typing effect for the hero roles. Static text stays in the HTML for bots, no-JS and reduced-motion users.
+    const el = document.querySelector<HTMLElement>('.typed');
+    const out = el?.querySelector<HTMLElement>('.typed__text');
+    if (el && out && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const roles: string[] = JSON.parse(el.dataset.roles || '[]');
+      let r = 0, i = 0, erasing = false;
+      el.classList.add('is-typing');
+      out.textContent = '';
+      const tick = () => {
+        const word = roles[r];
+        if (!erasing) {
+          out.textContent = word.slice(0, ++i);
+          if (i === word.length) { erasing = true; return void setTimeout(tick, 1700); }
+          return void setTimeout(tick, 75);
+        }
+        out.textContent = word.slice(0, --i);
+        if (i === 0) { erasing = false; r = (r + 1) % roles.length; return void setTimeout(tick, 350); }
+        setTimeout(tick, 35);
+      };
+      setTimeout(tick, 400);
+    }
+  </script>
+</BaseLayout>

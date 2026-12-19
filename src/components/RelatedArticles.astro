@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import PostCard from './PostCard.astro';
+const { category, soft = false, heading = 'Related reading' } = Astro.props as { category: 'ai' | 'data' | 'geospatial' | 'ventures'; soft?: boolean; heading?: string };
+const all = (await getCollection('insights')).sort((a, b) => +b.data.published - +a.data.published);
+const posts = [...all.filter((p) => p.data.category === category), ...all.filter((p) => p.data.category !== category)].slice(0, 3);
+---
+{posts.length > 0 && (
+  <section class={`section${soft ? ' section--soft' : ''}`}>
+    <div class="wrap">
+      <div class="head-row">
+        <div><span class="eyebrow">Insights</span><h2>{heading}</h2></div>
+        <a class="arrow-link" href="/insights">All articles</a>
+      </div>
+      <div class="posts">{posts.map((a) => <PostCard post={a} />)}</div>
+    </div>
+  </section>
+)}

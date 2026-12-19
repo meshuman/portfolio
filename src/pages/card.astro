@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DigitalCard from '../components/DigitalCard.astro';
+---
+<BaseLayout
+  title="Suman Baral | Digital Contact Card"
+  description="Save Suman Baral's contact details, photo and links to your phone in one tap."
+  crumbs={[{ label: 'Digital card' }]}
+  noindex
+>
+  <section class="section section--soft">
+    <div class="wrap card-page">
+      <DigitalCard />
+    </div>
+  </section>
+</BaseLayout>

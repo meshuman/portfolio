@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { trainings } from '../data/site';
+// Group consecutive rows that share a year so each year appears once
+const groups: { year: string; items: string[][] }[] = [];
+for (const [y, t, c] of trainings) {
+  const last = groups[groups.length - 1];
+  if (last && last.year === y) last.items.push([t, c]);
+  else groups.push({ year: y, items: [[t, c]] });
+}
+---
+<BaseLayout
+  title="AI Trainings Delivered | Suman Baral"
+  description="AI and data trainings delivered since 2016 for the British Embassy Kathmandu, One Heart Worldwide, TAAN, SOTTO Nepal and more."
+  crumbs={[{ label: 'Training Record' }]}
+>
+  <section class="page-hero page-hero--plain">
+    <div class="wrap">
+      <span class="eyebrow">Training record</span>
+      <h1>Trainings delivered</h1>
+      <p class="answer">You’ll see 100+ trainings since 2016 on AI, data and digital skills, delivered for embassies, NGOs, tourism associations, universities and companies in Nepal and the region.</p>
+      <p class="lead hero-lead">Every session below was built around the participants’ own work. Newest first.</p>
+    </div>
+  </section>
+  <section class="section section--soft section--tight">
+    <div class="wrap reveal">
+      <div class="entries entries--record">
+        {groups.map((g) => (
+          <article class="entry">
+            <span class="entry__period">{g.year}</span>
+            <ul class="record">
+              {g.items.map(([t, c]) => <li><h2 class="record__title">{t}</h2><p class="record__client">{c}</p></li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand heading="Train your team" text="Tell me about your team and I’ll suggest a format." label="Book a training for your team" href="/contact" />
+</BaseLayout>

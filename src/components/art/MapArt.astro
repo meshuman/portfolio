@@ -1,0 +1,28 @@
+---
+// GIS illustration: contour map with survey points and a route
+---
+<svg viewBox="0 0 600 400" role="img" aria-label="Contour map with survey points and a route" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="mg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#14213d" stroke-opacity=".07"/></pattern>
+    <path id="mc" d="M-210 30c-18-92 62-150 152-148s188 52 208 132-62 122-162 130-180-32-198-114Z"/>
+  </defs>
+  <rect width="600" height="400" fill="#f3f4f6"/>
+  <rect width="600" height="400" fill="url(#mg)"/>
+  <g transform="translate(300 195)" fill="none" stroke="#14213d" stroke-opacity=".28" stroke-width="1.4">
+    <use href="#mc"/><use href="#mc" transform="scale(.82)"/><use href="#mc" transform="scale(.64)"/><use href="#mc" transform="scale(.46)"/><use href="#mc" transform="scale(.28)" stroke-opacity=".5"/>
+  </g>
+  <path d="M-10 320c90-40 150 20 250-10s150-80 270-30" fill="none" stroke="#14213d" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+  <path d="M170 240L260 150L360 190L450 110" fill="none" stroke="#14213d" stroke-width="2" stroke-dasharray="6 6"/>
+  <g>
+    <g transform="translate(170 240)"><circle r="9" fill="#14213d"/><circle r="3.5" fill="#fff"/></g>
+    <g transform="translate(260 150)"><circle r="9" fill="#14213d"/><circle r="3.5" fill="#fff"/></g>
+    <g transform="translate(360 190)"><circle r="9" fill="#14213d"/><circle r="3.5" fill="#fff"/></g>
+    <g transform="translate(450 110)"><path d="M0 -26c-12 0-22 9-22 21 0 16 22 38 22 38s22-22 22-38c0-12-10-21-22-21Z" fill="#0277bd"/><circle cy="-5" r="7" fill="#14213d"/></g>
+  </g>
+  <g transform="translate(28 292)">
+    <rect width="172" height="80" rx="6" fill="#fff" stroke="#e5e5e5"/>
+    <circle cx="20" cy="22" r="5" fill="#0277bd"/><rect x="34" y="19" width="92" height="6" rx="3" fill="#14213d" fill-opacity=".75"/>
+    <circle cx="20" cy="42" r="5" fill="#14213d"/><rect x="34" y="39" width="70" height="6" rx="3" fill="#14213d" fill-opacity=".3"/>
+    <rect x="16" y="60" width="140" height="6" rx="3" fill="#e5e5e5"/><rect x="16" y="60" width="88" height="6" rx="3" fill="#0277bd"/>
+  </g>
+</svg>

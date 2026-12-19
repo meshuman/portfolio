@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { projects } from '../data/site';
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const filters = ['All', 'Data', 'Geospatial', 'AI and products'];
+const cases = [
+  { title: 'Web and mobile GIS for earthquake reconstruction', meta: 'Habitat for Humanity Nepal · after the 2015 earthquake · Geospatial',
+    challenge: 'homes were being rebuilt across many sites, and managers needed to know where work stood and whether it met safety standards.',
+    built: 'a location- and image-based mobile data collection system linked to a web GIS project management system.',
+    result: 'progress and quality data appeared as automatically updated maps, charts and tables, so managers could track reconstruction without waiting for paper reports. The work was presented at FIG Working Week 2017 in Helsinki.' },
+  { title: 'Digital food security monitoring system', meta: 'World Food Programme, Nepal · 2025–2026 · Data',
+    challenge: 'food security information sat across government and programme sources.',
+    built: 'led the development of a digital monitoring system that brings these sources together, with indicators covering food security, nutrition, livelihoods and climate.',
+    result: '' },
+  { title: 'Satark, national decision support system for disaster risk', meta: 'RIMES, for the Government of Nepal · BIPAD Portal · Geospatial',
+    challenge: 'forecasts and hazard data came from many sources, and agencies needed to know where impact was likely.',
+    built: 'worked as GIS Developer at RIMES on Satark, a central decision support system that combines hydro-meteorological forecasts with BIPAD Portal vulnerability and exposure data to produce impact forecasts.',
+    result: 'agencies get one place to see likely impacts, with advisories for sectors such as agriculture and roads.' },
+  { title: 'AI-first transformation of I.STEM Lab', meta: 'I.STEM Lab · AI and products',
+    challenge: '',
+    built: 'moved research, product development and operations of a 20+ person company to AI-assisted workflows.',
+    result: 'application development became five times faster.' },
+];
+---
+<BaseLayout
+  title="Data, GIS and AI Projects | Suman Baral"
+  description="Data, GIS and AI projects led by Suman Baral for WFP, the World Bank, a bilateral organization’s programmes, RIMES, Habitat for Humanity and his own ventures."
+  crumbs={[{ label: 'Projects' }]}
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <h1>Projects</h1>
+      <p class="answer">You’ll see how data, GIS and AI projects since 2013 became decisions for WFP, the World Bank, a bilateral organization’s programmes, RIMES, Habitat for Humanity and my own ventures.</p>
+      <p class="lead">Each project started with a decision someone needed to make. Here’s what I built to help them make it.</p>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <span class="eyebrow">Featured case studies</span>
+      <h2>{['Zero','One','Two','Three','Four','Five','Six'][cases.length] ?? cases.length} projects in detail</h2>
+      <div class="cases">
+        {cases.map((c, i) => (
+          <article class="case reveal">
+            <header class="case__head">
+              <span class="case__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{c.title}</h3>
+              <p class="case__meta">{c.meta}</p>
+            </header>
+            <dl class="case__body">
+              {c.challenge && <div><dt>Challenge</dt><dd>{cap(c.challenge)}</dd></div>}
+              <div><dt>What I built</dt><dd>{cap(c.built)}</dd></div>
+              {c.result && <div><dt>Result</dt><dd>{cap(c.result)}</dd></div>}
+            </dl>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">All projects</span>
+      <h2>Everything I’ve led or built</h2>
+      <div class="filters" role="group" aria-label="Filter projects" style="margin-top:24px">
+        {filters.map((f, i) => <button class="filter" type="button" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>)}
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Year</th><th>Project</th><th>Client</th><th>My role and what was built</th><th>Area</th></tr></thead>
+        <tbody>
+          {projects.map((p) => (
+            <tr data-areas={p.areas.join('|')}>
+              <td>{p.year}</td>
+              <td style="color:var(--ink);font-weight:500;white-space:normal">{p.name}</td>
+              <td>{p.client}</td><td>{p.role}</td>
+              <td style="white-space:nowrap">{p.areas.map((a) => <span class="tag">{a}</span>)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <CtaBand heading="Got a project in mind?" text="Tell me the decision you need to make and I’ll tell you how I’d approach it." label="Talk about a project" href="/contact" />
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+    const rows = document.querySelectorAll<HTMLElement>('tr[data-areas]');
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.filter!;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      rows.forEach((r) => { r.hidden = f !== 'All' && !r.dataset.areas!.split('|').includes(f); });
+    }));
+  </script>
+</BaseLayout>

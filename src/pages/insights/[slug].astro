@@ -1,0 +1,116 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PostCard from '../../components/PostCard.astro';
+import { categories, categoryBlurbs, SITE, type CategoryKey } from '../../data/site';
+
+// One dynamic route serves both article pages (/insights/<article>) and category pages (/insights/ai, ...).
+export async function getStaticPaths() {
+  const posts = await getCollection('insights');
+  const articlePaths = posts.map((post) => ({ params: { slug: post.id }, props: { kind: 'article' as const, post } }));
+  const catPaths = (Object.keys(categories) as CategoryKey[]).map((k) => ({
+    params: { slug: k },
+    props: { kind: 'category' as const, category: k, posts: posts.filter((p) => p.data.category === k).sort((a, b) => +b.data.published - +a.data.published) },
+  }));
+  return [...articlePaths, ...catPaths];
+}
+
+const props = Astro.props;
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const services = {
+  'ai-training': { label: 'AI Training for Leaders', href: '/ai-training' },
+  data: { label: 'Data and Analytics', href: '/data' },
+  geospatial: { label: 'Geospatial and GIS', href: '/geospatial' },
+  ideas: { label: 'Share an Idea', href: '/ideas' },
+};
+let Content: any = null;
+let related: any[] = [];
+if (props.kind === 'article') {
+  ({ Content } = await render(props.post));
+  related = (await getCollection('insights')).filter((p) => p.id !== props.post.id)
+    .sort((a, b) => Number(b.data.category === props.post.data.category) - Number(a.data.category === props.post.data.category) || +b.data.published - +a.data.published).slice(0, 3);
+}
+---
+{props.kind === 'article' ? (
+  <BaseLayout
+    title={props.post.data.metaTitle ?? props.post.data.title}
+    description={props.post.data.description}
+    image={props.post.data.image}
+    crumbs={[{ label: 'Insights', href: '/insights' }, { label: categories[props.post.data.category], href: `/insights/${props.post.data.category}` }, { label: props.post.data.title }]}
+    ogType="article"
+    published={props.post.data.published}
+    modified={props.post.data.updated ?? props.post.data.published}
+    schema={{
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: props.post.data.title, description: props.post.data.description,
+      datePublished: props.post.data.published.toISOString(),
+      dateModified: (props.post.data.updated ?? props.post.data.published).toISOString(),
+      author: { '@id': `${SITE.url}/#person` },
+      publisher: { '@id': `${SITE.url}/#person` },
+      image: props.post.data.image ? `${SITE.url}${props.post.data.image}` : `${SITE.url}/images/og-default.png`,
+      inLanguage: 'en',
+      articleSection: categories[props.post.data.category],
+      mainEntityOfPage: `${SITE.url}/insights/${props.post.id}`,
+    }}
+  >
+    <article class="section">
+      <div class="wrap-narrow">
+        <span class="tag">{categories[props.post.data.category]}</span>
+        <h1 style="margin-top:14px">{props.post.data.title}</h1>
+        <p class="meta">
+          <span>Published {fmt(props.post.data.published)}</span>
+          <span>Updated {fmt(props.post.data.updated ?? props.post.data.published)}</span>
+          <span>{props.post.data.readingTime} min read</span>
+        </p>
+        {props.post.data.image && (
+          <figure class="post-hero">
+            <img src={props.post.data.image} alt={props.post.data.imageAlt ?? ''} width="1600" height="900" fetchpriority="high" />
+            {props.post.data.imageCredit && <figcaption>Photo via <a href={props.post.data.imageCredit} rel="noopener">Pexels</a></figcaption>}
+          </figure>
+        )}
+        <div class="short-answer"><strong>Short answer:</strong> {props.post.data.shortAnswer}</div>
+        <div class="prose"><Content /></div>
+        <aside class="author-box">
+          <img class="avatar" src="/images/brand/suman-mark-sm.png" alt="Suman Baral" width="64" height="64" loading="lazy" />
+          <div>
+            <strong>Suman Baral</strong>, tech entrepreneur and AI trainer. Founder of I.STEM Lab; 100+ trainings delivered since 2016. <a href="/about">About Suman →</a><br />
+            <span class="muted">Related service: <a href={services[props.post.data.relatedService].href}>{services[props.post.data.relatedService].label} →</a></span>
+          </div>
+        </aside>
+      </div>
+    </article>
+    {related.length > 0 && (
+      <section class="section section--soft">
+        <div class="wrap">
+          <span class="eyebrow">Keep reading</span>
+          <h2>More from Insights</h2>
+          <div class="posts">{related.map((a) => <PostCard post={a} />)}</div>
+        </div>
+      </section>
+    )}
+    <CtaBand />
+  </BaseLayout>
+) : (
+  <BaseLayout
+    title={`${categories[props.category]} | Insights | Suman Baral`}
+    description={`${categoryBlurbs[props.category]} Practical articles by Suman Baral, drawn from real projects in Nepal.`}
+    crumbs={[{ label: 'Insights', href: '/insights' }, { label: categories[props.category] }]}
+  >
+    <section class="page-hero">
+      <div class="wrap-narrow">
+        <span class="eyebrow">Insights</span>
+        <h1>{categories[props.category]}</h1>
+        <p class="lead">{categoryBlurbs[props.category]}</p>
+      </div>
+    </section>
+    <section class="section section--soft">
+      <div class="wrap">
+        <h2 class="sr-only">Articles in {categories[props.category]}</h2>
+        {props.posts.length === 0
+          ? <p class="muted">The first articles in this category are on their way. <a href="/insights">Browse all insights</a>.</p>
+          : <div class="posts">{props.posts.map((a) => <PostCard post={a} />)}</div>}
+      </div>
+    </section>
+  </BaseLayout>
+)}

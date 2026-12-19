@@ -1,0 +1,32 @@
+---
+import { gallery } from '../data/site';
+const { pick, id } = Astro.props as { pick?: string[]; id?: string };
+const stem = (src: string) => src.split('/').pop()!.replace(/\.\w+$/, '');
+const items = pick ? pick.map((k) => gallery.find((g) => stem(g.src) === k)!).filter(Boolean) : gallery;
+---
+<div class="gallery" id={id}>
+  {items.map((g, i) => (
+    <figure class={`shot${i === 0 ? ' is-active' : ''}`} tabindex="0">
+      <img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" />
+      <span class="shot__index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <span class="shot__tag" aria-hidden="true">{g.title}</span>
+      <figcaption class="shot__info">
+        <span class="shot__meta">{g.meta}</span>
+        <span class="shot__title">{g.title}</span>
+        <span class="shot__text">{g.text}</span>
+      </figcaption>
+    </figure>
+  ))}
+</div>
+<script>
+  // One panel is open at a time; hover or keyboard focus moves the open panel.
+  document.querySelectorAll<HTMLElement>('.gallery').forEach((g) => {
+    const shots = Array.from(g.querySelectorAll<HTMLElement>('.shot'));
+    const open = (el: HTMLElement) => shots.forEach((s) => s.classList.toggle('is-active', s === el));
+    shots.forEach((s) => {
+      s.addEventListener('mouseenter', () => open(s));
+      s.addEventListener('focus', () => open(s));
+      s.addEventListener('click', () => open(s));
+    });
+  });
+</script>

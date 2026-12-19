@@ -1,0 +1,29 @@
+---
+import { nav, SITE } from '../data/site';
+const { currentPath } = Astro.props as { currentPath: string };
+const active = (href: string) => currentPath === href || currentPath.startsWith(href + '/');
+---
+<div class="topbar">
+  <div class="wrap topbar__inner">
+    <span>{SITE.location}</span>
+    <a href={SITE.linkedin} rel="noopener">LinkedIn</a>
+    <a href="/ideas">Share an idea</a>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap">
+    <div class="nav-card">
+      <a class="brand" href="/" aria-label={`${SITE.name} home`}><img class="brand__mark" src="/images/brand/suman-mark-sm.png" alt="" width="40" height="43" /><span>{SITE.name}</span></a>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={active(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        <a class="btn header-cta header-cta--mobile" href="/contact">Get in touch</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn header-cta" href="/contact">Get in touch</a>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M8 12h12M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

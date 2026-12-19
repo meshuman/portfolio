@@ -1,0 +1,90 @@
+---
+import QRCode from 'qrcode';
+import DigitalCard from './DigitalCard.astro';
+import { SITE } from '../data/site';
+// The QR code opens the digital card page, where visitors can save the contact (with photo).
+// Generated at build time from the site URL, so it always points at the live domain.
+const cardUrl = `${SITE.url}/card`;
+// Offline QR: a compact vCard, so the phone camera offers "Add contact" with no internet needed.
+const offlineVcard = [
+  'BEGIN:VCARD', 'VERSION:3.0', 'N:Baral;Suman;;;', `FN:${SITE.name}`, 'ORG:I.STEM Lab Pvt. Ltd.',
+  `TEL;TYPE=CELL:+${SITE.whatsapp}`, `EMAIL:${SITE.email}`, `URL:${SITE.url}`, 'END:VCARD',
+].join('\n');
+
+// Custom-drawn QR: rounded dots, soft finder eyes, and the brand mark in the centre.
+function makeQr(text: string, ecc: 'H' | 'Q' | 'M', logoShare: number, id: string) {
+  const qr = QRCode.create(text, { errorCorrectionLevel: ecc });
+  const n = qr.modules.size;
+  const data = qr.modules.data;
+  const q = 2; // quiet zone in modules
+  const total = n + q * 2;
+  const logo = Math.round(n * logoShare);
+  const lo = (n - logo) / 2;
+  const inEye = (r: number, c: number) => (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
+  const inLogo = (r: number, c: number) => r >= lo - 1 && r < lo + logo + 1 && c >= lo - 1 && c < lo + logo + 1;
+  let dots = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    if (!data[r * n + c] || inEye(r, c) || inLogo(r, c)) continue;
+    dots += `<circle cx="${c + q + 0.5}" cy="${r + q + 0.5}" r="0.5"/>`;
+  }
+  const eye = (x: number, y: number) =>
+    `<rect x="${x + q + 0.5}" y="${y + q + 0.5}" width="6" height="6" rx="1.9" fill="none" stroke="#0277bd" stroke-width="1"/>` +
+    `<rect x="${x + q + 2}" y="${y + q + 2}" width="3" height="3" rx="1" fill="#14213d"/>`;
+  const mid = total / 2;
+  const lr = logo / 2 + 0.2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="geometricPrecision">` +
+    `<rect width="${total}" height="${total}" fill="#fff"/><g fill="#14213d">${dots}</g>` +
+    eye(0, 0) + eye(n - 7, 0) + eye(0, n - 7) +
+    `<circle cx="${mid}" cy="${mid}" r="${lr}" fill="#fff" stroke="#0277bd" stroke-width="0.18"/>` +
+    `<clipPath id="${id}"><circle cx="${mid}" cy="${mid}" r="${lr - 0.35}"/></clipPath>` +
+    `<image href="/images/brand/suman-mark-sm.png" x="${mid - lr + 0.35}" y="${mid - lr + 0.35}" width="${(lr - 0.35) * 2}" height="${(lr - 0.35) * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/></svg>`;
+}
+const onlineSvg = makeQr(cardUrl, 'H', 0.25, 'qrlogo-a');
+const offlineSvg = makeQr(offlineVcard, 'M', 0.18, 'qrlogo-b');
+---
+<div class="qr-card">
+  <div class="qr-tabs" role="tablist" aria-label="Contact code type">
+    <button type="button" role="tab" id="qt-online" aria-selected="true" aria-controls="qp-online" data-qr-tab="online">Online card</button>
+    <button type="button" role="tab" id="qt-offline" aria-selected="false" aria-controls="qp-offline" data-qr-tab="offline" tabindex="-1">Save contact (offline)</button>
+  </div>
+  <div class="qr-card__body">
+    <div class="qr-card__stage">
+      <div class="qr-card__code" id="qp-online" role="tabpanel" aria-labelledby="qt-online" aria-label="QR code: scan to open Suman Baral's digital card" set:html={onlineSvg} />
+      <div class="qr-card__code" id="qp-offline" role="tabpanel" aria-labelledby="qt-offline" aria-label="QR code: scan to add Suman Baral to your phone contacts" set:html={offlineSvg} hidden />
+    </div>
+    <div class="qr-card__text">
+      <div data-qr-copy="online">
+        <p class="qr-card__title">Scan to open my digital card</p>
+        <p class="muted">Needs internet. My card opens with one tap to save my contact, photo included.</p>
+      </div>
+      <div data-qr-copy="offline" hidden>
+        <p class="qr-card__title">Scan to save my contact</p>
+        <p class="muted">Works without internet. Your phone offers “Add contact” with my name, number, email and website. No photo in this version.</p>
+      </div>
+      <button class="arrow-link qr-card__open" type="button" data-open-card>View contact card</button>
+    </div>
+  </div>
+</div>
+<dialog class="card-dialog" id="card-dialog" aria-label="Digital contact card">
+  <button class="card-dialog__close" type="button" aria-label="Close" data-close-card>×</button>
+  <DigitalCard />
+</dialog>
+<script>
+  const dlg = document.getElementById('card-dialog') as HTMLDialogElement | null;
+  document.querySelectorAll('[data-open-card]').forEach((b) => b.addEventListener('click', () => dlg?.showModal()));
+  dlg?.querySelector('[data-close-card]')?.addEventListener('click', () => dlg.close());
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-qr-tab]');
+  const show = (k: string) => {
+    tabs.forEach((t) => { const on = t.dataset.qrTab === k; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    document.getElementById('qp-online')!.hidden = k !== 'online';
+    document.getElementById('qp-offline')!.hidden = k !== 'offline';
+    document.querySelectorAll<HTMLElement>('[data-qr-copy]').forEach((c) => { c.hidden = c.dataset.qrCopy !== k; });
+  };
+  tabs.forEach((t) => {
+    t.addEventListener('click', () => show(t.dataset.qrTab!));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { const k = t.dataset.qrTab === 'online' ? 'offline' : 'online'; show(k); document.getElementById('qt-' + k)?.focus(); }
+    });
+  });
+  dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // click on the backdrop
+</script>

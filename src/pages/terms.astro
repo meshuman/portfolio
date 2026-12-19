@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout
+  title="Terms of Use | Suman Baral"
+  description="The terms for using sumanbaral.com, its articles and its forms, including how ideas sent through the site are handled."
+  crumbs={[{ label: 'Terms of Use' }]}
+>
+  <section class="section">
+    <div class="wrap-narrow prose">
+      <h1>Terms of Use</h1>
+      <p class="muted"><em>Draft for legal review. Last updated: {SITE.lastUpdated}.</em></p>
+      <p>By using sumanbaral.com you agree to these terms. If you don’t agree, please don’t use the site.</p>
+      <h2>1. Who runs the site</h2><p>Suman Baral, Lalitpur, Nepal.</p>
+      <h2>2. Using the content</h2><p>Articles, guides, images and training materials on this site belong to Suman Baral or I.STEM Lab. You may read, share links to and quote short parts with credit. You may not copy whole pages, resell materials or present them as your own.</p>
+      <h2>3. Not professional advice</h2><p>Articles give general guidance. They aren’t legal, financial or technical advice for your situation. Check with a qualified adviser before acting on them.</p>
+      <h2>4. Training and project work</h2><p>Fees, schedules, cancellations and deliverables for training or project work are set in a separate written agreement with each client. These terms don’t create a contract for services.</p>
+      <h2>5. Ideas sent through the site</h2><p>Sending an idea through the Share an Idea page creates no partnership, payment or confidentiality obligation on either side. Suman Baral may already be working on similar ideas, alone or with others. Please don’t send confidential information. Any collaboration needs a separate written agreement, which can include how confidential details will be protected.</p>
+      <h2>6. Names, logos, photos and illustrative data</h2><p>Names and logos of organisations are shown only to say who I’ve worked with. They belong to their owners and don’t mean an organisation endorses this site. Dashboards and maps are altered for privacy or use seeded data, and shouldn’t be read as real figures. Photos show people who took part in sessions; to ask for a photo to be removed, contact us.</p>
+      <h2>7. Acceptable use</h2><p>Don’t use the site’s forms to send spam, harmful code or unlawful content, or try to break into or overload the site.</p>
+      <h2>8. Links to other sites</h2><p>Links to other websites are provided for convenience. We aren’t responsible for their content or privacy practices.</p>
+      <h2>9. Liability</h2><p>We work to keep the site accurate and available but can’t guarantee it will always be error-free or online. To the extent the law allows, we aren’t liable for losses from using the site or relying on its content.</p>
+      <h2>10. Law</h2><p>These terms are governed by the laws of Nepal. Disputes go to the courts of Nepal.</p>
+      <h2>11. Changes</h2><p>We may update these terms. The date at the top shows the latest version.</p>
+      <h2>12. Contact</h2><p>Questions about these terms: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

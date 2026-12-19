@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { categories, type CategoryKey } from '../../data/site';
+const posts = (await getCollection('insights')).sort((a, b) => +b.data.published - +a.data.published);
+const blog = { '@context': 'https://schema.org', '@type': 'Blog', name: 'Insights by Suman Baral', author: { '@id': 'https://sumanbaral.com/#person' } };
+---
+<BaseLayout
+  title="Insights on AI, Data and GIS | Suman Baral"
+  description="Practical articles on using AI at work, building data systems people trust, applying GIS in Nepal, and building tech ventures."
+  crumbs={[{ label: 'Insights' }]}
+  schema={blog}
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <h1>Insights</h1>
+      <p class="answer">You’ll find practical answers on AI at work, data, GIS and building tech ventures, drawn from real projects in Nepal.</p>
+      <p class="lead">No news round-ups and no hype. Each article answers one question I get asked often.</p>
+    </div>
+  </section>
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="filters" aria-label="Categories">
+        <a class="filter" href="/insights" aria-current="page" style="background:var(--accent);color:var(--accent-ink);border-color:var(--accent)">All</a>
+        {(Object.keys(categories) as CategoryKey[]).map((k) => <a class="filter" href={`/insights/${k}`}>{categories[k]}</a>)}
+      </div>
+      <h2 class="sr-only">All articles</h2>
+      {posts.length > 0 && <PostCard post={posts[0]} feature />}
+      {posts.length > 1 && <div class="posts">{posts.slice(1).map((a) => <PostCard post={a} />)}</div>}
+    </div>
+  </section>
+</BaseLayout>

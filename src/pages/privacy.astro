@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout
+  title="Privacy Policy | Suman Baral"
+  description="How sumanbaral.com collects, uses and protects your personal data, and how to see, correct or delete it."
+  crumbs={[{ label: 'Privacy Policy' }]}
+>
+  <section class="section">
+    <div class="wrap-narrow prose">
+      <h1>Privacy Policy</h1>
+      <p class="muted"><em>Draft for legal review. Last updated: {SITE.lastUpdated}.</em></p>
+      <p>This policy explains what personal data this website collects, why, and what rights you have. The site is run by Suman Baral, Lalitpur, Nepal.</p>
+
+      <h2>1. What we collect</h2>
+      <ul>
+        <li><strong>Contact form:</strong> your name, organisation, work email, topic and message.</li>
+        <li><strong>Share an Idea form:</strong> your name, email, idea summary, the problem it solves, stage, what you’re looking for and an optional link.</li>
+        <li><strong>Server logs:</strong> the host of this site may keep standard technical logs, such as your IP address, the pages requested and your browser type, for security and reliability.</li>
+      </ul>
+      <p>We don’t collect payment details, ID numbers or sensitive personal data through this site. Please don’t send them.</p>
+
+      <h2>2. Cookies, analytics and third parties</h2>
+      <p>This site doesn’t set cookies, run advertising or tracking tools, or load fonts, scripts or maps from other companies. Fonts and images are served from the site itself. If we add analytics or a newsletter later, we’ll update this page first and ask for consent where the law requires it.</p>
+      <p>Links to other websites, such as LinkedIn or the ventures’ own sites, are governed by those sites’ policies.</p>
+
+      <h2>3. Why we use your data</h2>
+      <ul>
+        <li>To reply to your enquiry or idea</li>
+        <li>To arrange and deliver training or project work you ask for</li>
+        <li>To keep the site secure</li>
+      </ul>
+      <p>We don’t sell your data, use it for advertising, or put it into public AI tools.</p>
+
+      <h2>4. Who we share it with</h2>
+      <p>This site has no server that receives form data. The forms open your own email app or WhatsApp with your message written out, and nothing is sent until you press send there. Your message then travels through your email provider or WhatsApp (Meta) to the address and number on the <a href="/contact">Contact page</a>, under their policies, and may be processed on servers outside Nepal. The site is run by a hosting provider. We may also share data if the law requires it.</p>
+
+      <h2>5. How long we keep it</h2>
+      <ul>
+        <li>Enquiries and ideas: 12 months, then deleted, unless they lead to a written agreement</li>
+        <li>Server logs: as long as the host keeps them, normally a few weeks</li>
+      </ul>
+
+      <h2>6. How we protect it</h2>
+      <p>The site is served over HTTPS. Messages arrive in a protected email account with two-factor sign-in, or in WhatsApp, not in a public spreadsheet. Only Suman Baral reads enquiries and ideas. We keep client and personal data out of public AI tools. No system is perfectly secure, so please don’t send sensitive information through the forms.</p>
+
+      <h2>7. Photos, case studies and client information</h2>
+      <p>Photos of training sessions and events show people who took part. If you appear in a photo and want it removed, contact us and we’ll take it down promptly. Dashboards and maps shown here are illustrative: they are altered for privacy or use seeded data, and they don’t show real client records. Organisation names and logos are used only to say who I’ve worked with, and each belongs to its owner.</p>
+
+      <h2>8. Your rights</h2>
+      <p>You can ask to see, correct or delete your data, or withdraw consent, by emailing <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or using the <a href="/contact">Contact page</a>. We reply within 30 days.</p>
+
+      <h2>9. Children</h2>
+      <p>This site is for professionals and isn’t aimed at children. Please don’t send us children’s personal data.</p>
+
+      <h2>10. Law</h2>
+      <p>This policy follows Nepal’s Individual Privacy Act 2075 (2018).</p>
+
+      <h2>11. Contact</h2>
+      <p>Data controller: Suman Baral, Lalitpur, Nepal. Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+      <h2>12. Changes</h2>
+      <p>We’ll update this page if anything changes and show the new date at the top.</p>
+    </div>
+  </section>
+</BaseLayout>

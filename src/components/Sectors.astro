@@ -1,0 +1,20 @@
+---
+import { sectors } from '../data/site';
+import Icon from './Icon.astro';
+const { compact = false } = Astro.props as { compact?: boolean };
+---
+{compact ? (
+  <ul class="chips">
+    {sectors.map((s) => <li><a href="/about#sectors" title={s.text}>{s.name}</a></li>)}
+  </ul>
+) : (
+  <div class="cells cells--3 sectors">
+    {sectors.map((s) => (
+      <div class="cell">
+        <span class="cell__icon"><Icon name={s.icon} /></span>
+        <h3 class="cell__title">{s.name}</h3>
+        <p class="cell__text">{s.text}</p>
+      </div>
+    ))}
+  </div>
+)}

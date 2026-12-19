@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormThanks from '../components/FormThanks.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout
+  title="Contact Suman Baral | AI Training, Data and GIS"
+  description="Book AI training for your team, or ask about data and GIS work. Based in Lalitpur, Nepal; working in person across Nepal and online."
+  crumbs={[{ label: 'Contact' }]}
+  schema={{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact Suman Baral', mainEntity: { '@id': `${SITE.url}/#person` } }}
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <span class="eyebrow">Contact</span>
+      <h1>Get in touch</h1>
+      <p class="answer">You’ll get a reply within two working days. I’m based in Lalitpur, Nepal, and work in person across Nepal and online.</p>
+      <p class="lead">Tell me about your team or project. The more specific you are, the more useful my reply will be.</p>
+    </div>
+  </section>
+  <section class="section section--soft">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <form class="form" data-form data-subject="New enquiry from sumanbaral.com" data-thanks="thanks" method="post" action="#">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name" /></div>
+          <div class="field"><label for="org">Organisation</label><input id="org" name="organisation" required autocomplete="organization" /></div>
+          <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" required autocomplete="email" /></div>
+          <div class="field"><label for="topic">I’m interested in</label>
+            <select id="topic" name="topic" required>
+              <option value="">Choose one…</option><option>AI training</option><option>Data project</option><option>GIS project</option><option>Speaking</option><option>Other</option>
+            </select></div>
+          <div class="field"><label for="msg">Message</label><textarea id="msg" name="message" required></textarea></div>
+          <div class="field hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <label class="check"><input type="checkbox" required /> <span>I agree to the <a href="/privacy">privacy policy</a>.</span></label>
+          <div class="btn-row form-actions"><button class="btn" type="submit">Send by email</button><button class="btn btn--ghost" type="button" data-act="whatsapp">Send on WhatsApp</button></div>
+        </form>
+      </div>
+      <div class="stack">
+        <h2 style="font-size:1.3rem">Other ways to reach me</h2>
+        <ul class="plain-list">
+          {SITE.email && <li><strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+          <li><strong>WhatsApp:</strong> <a href={`https://wa.me/${SITE.whatsapp}`} rel="noopener">+977 984-1017872</a></li>
+          <li><strong>LinkedIn:</strong> <a href={SITE.linkedin} rel="noopener">linkedin.com/in/sumanbaral</a></li>
+          <li><strong>Location:</strong> {SITE.location}</li>
+        </ul>
+        <p class="muted">Have an idea rather than a project? <a href="/ideas">Share it here →</a></p>
+      </div>
+    </div>
+  </section>
+  <FormThanks />
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+import IdeaArt from './art/IdeaArt.astro';
+const { heading = 'Have an idea worth building?', text = 'Send me the outline. I read every idea myself and reply within five working days.', label = 'Share your idea', href = '/ideas' } = Astro.props;
+---
+<section class="section band band--navy cta-band">
+  <div class="wrap cta-grid">
+    <div class="cta-copy">
+      <span class="eyebrow">Let’s talk</span>
+      <h2>{heading}</h2>
+      <p class="lead">{text}</p>
+      <div class="btn-row"><a class="btn" href={href}>{label}</a></div>
+    </div>
+    <div class="cta-art" aria-hidden="true"><IdeaArt /></div>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+---
+import { categories } from '../data/site';
+const { post, feature = false } = Astro.props as { post: any; feature?: boolean };
+const d = post.data;
+const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<a class={`post${feature ? ' post--feature' : ''}`} href={`/insights/${post.id}`}>
+  {d.image && <span class="post__fig"><img src={d.image} alt={d.imageAlt ?? ''} width="1600" height="900" loading={feature ? 'eager' : 'lazy'} /></span>}
+  <span class="post__body">
+    <span class="post__kicker">{categories[d.category as keyof typeof categories]}</span>
+    <span class="post__title">{d.title}</span>
+    <span class="post__text">{feature ? d.shortAnswer : d.description}</span>
+    <span class="post__meta">{fmt(d.published)} · {d.readingTime} min read</span>
+  </span>
+</a>

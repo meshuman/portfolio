@@ -1,0 +1,44 @@
+---
+import { SITE } from '../data/site';
+// Two ways to send, no server needed:
+//  1. "Send by email": opens the visitor's email app with the message written out, addressed to SITE.email.
+//  2. "Send on WhatsApp": opens WhatsApp (SITE.whatsapp) with the same message ready to send.
+const cfg = { email: SITE.email, wa: SITE.whatsapp };
+---
+<script is:inline define:vars={{ cfg }}>
+  document.querySelectorAll('form[data-form]').forEach(function (form) {
+    var status = document.createElement('p');
+    status.className = 'form-status'; status.setAttribute('role', 'status'); status.hidden = true;
+    form.appendChild(status);
+
+    function message() {
+      var lines = [];
+      new FormData(form).forEach(function (v, k) {
+        if (k === 'website' || !String(v).trim()) return;
+        var label = k.charAt(0).toUpperCase() + k.slice(1);
+        lines.push(label + ': ' + v);
+      });
+      return (form.getAttribute('data-subject') || 'Website enquiry') + '\n\n' + lines.join('\n');
+    }
+    function guard() {
+      var hp = form.querySelector('.hp input');
+      if (hp && hp.value) return false; // honeypot: bots only
+      return form.reportValidity();
+    }
+    function say(text) { status.textContent = text; status.hidden = false; }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!guard()) return;
+      var subject = form.getAttribute('data-subject') || 'Website enquiry';
+      window.location.href = 'mailto:' + cfg.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message());
+      say('Your email app should now be open with the message ready. Press send there to finish. If nothing opened, email ' + cfg.email + ' directly.');
+    });
+    var wa = form.querySelector('[data-act="whatsapp"]');
+    if (wa) wa.addEventListener('click', function () {
+      if (!guard()) return;
+      window.open('https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(message()), '_blank', 'noopener');
+      say('WhatsApp should now be open with the message ready. Press send there to finish.');
+    });
+  });
+</script>

@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<BaseLayout
+  title="Research and Teaching | Suman Baral"
+  description="Geospatial research on disaster recovery, landslides and web GIS, presented at FIG and published in Remote Sensing; university teaching since 2016."
+  crumbs={[{ label: 'Research and Teaching' }]}
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <span class="eyebrow">Research and teaching</span>
+      <h1>Research and teaching</h1>
+      <p class="answer">You’ll find geospatial research since 2013, from web GIS for disaster recovery to landslide risk mapping, plus university teaching in Nepal since 2016.</p>
+      <p class="lead">Research keeps my practical work honest. It forces me to test methods properly before I use them with clients.</p>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap-narrow">
+      <span class="eyebrow">Publications</span>
+      <h2>Newest first</h2>
+      <ul class="stack">
+        <li>Baral, S. (2026). Landslide susceptibility mapping for Kavrepalanchowk District. <em>Remote Sensing</em>.</li>
+        <li>Baral, S. (2017). <a href="https://www.fig.net/resources/proceedings/fig_proceedings/fig2017/papers/ts07e/TS07E_baral_8836.pdf" rel="noopener">Web and Mobile GIS for Disaster Recovery and Rehabilitation: Use Case of Nepal</a>. FIG Working Week 2017, Helsinki, Finland, 29 May–2 June 2017. Paper 8836, session TS07E.</li>
+        <li>Baral, S., Maharjan, S., Shrestha, R. and Manandhar, S. (2015). <a href="https://www.academia.edu/18677464/using_location_based_social_media_posts_for_post_disaster_information_management" rel="noopener">Location Based Tweets with Standardized Hashtag for Post Disaster Information Management</a>. International Workshop on the Role of Land Professionals and SDI in Disaster Risk Reduction: In the Context of Post 2015 Nepal Earthquake (FIG–ISPRS), Kathmandu, 25–27 November 2015.</li>
+      </ul>
+      <h3 style="margin-top:2em">Reports and projects</h3>
+      <ul>
+        <li>Baral, S., Shrestha, S., Singh, R. and Shrestha, R. (2013). <a href="https://www.academia.edu/3508091/_Interactive_web_mapping_of_human_wildlife_conflict_for_WWF_Hariyo_Ban_grant_program_and_Kathmandu_University" rel="noopener">Interactive Web Mapping of Human-Wildlife Conflict</a>. B.E. Geomatics Engineering project, Kathmandu University, supported by WWF Nepal’s Hariyo Ban Program.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <span class="eyebrow">What the work covers</span>
+        <h2>Three studies</h2>
+        <ul class="stack">
+          <li><strong>Disaster recovery (2017):</strong> a mobile data collection system linked to a web GIS project management system, which Habitat for Humanity Nepal used to track earthquake reconstruction.</li>
+          <li><strong>Disaster information (2015):</strong> using location-tagged tweets with standard hashtags to filter and map disaster reports in real time. A simulation at Kathmandu University’s Geospatial Lab found location sharing rose 69% after ten minutes of orientation.</li>
+          <li><strong>Conservation (2013):</strong> a crowd-sourced web map of human-wildlife conflict in the Terai Arc Landscape, fed by web forms, Android (ODK) and SMS.</li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Research interests</span>
+        <h2>Where I look next</h2>
+        <ul>
+          <li>Web and mobile GIS for disaster recovery</li>
+          <li>Crowd-sourced and social media data for disaster information</li>
+          <li>Landslide and multi-hazard risk mapping in Nepal</li>
+          <li>Urban heat and land surface temperature</li>
+          <li>Land use change and agricultural land abandonment</li>
+          <li>Satellite-based air quality monitoring</li>
+          <li>AI and machine learning for Earth observation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap-narrow">
+      <span class="eyebrow">Teaching</span>
+      <h2>Visiting faculty since 2016</h2>
+      <p>At Kathmandu University, Nepal Open University and Pokhara University.</p>
+      <ul>
+        <li>Courses: Web GIS, spatial databases and geospatial technology</li>
+        <li>Supervision of student research</li>
+        <li>Support for curriculum development at Kathmandu University and Tribhuvan University</li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand heading="Interested in a research collaboration?" text="Tell me what you’re working on." label="Discuss a research collaboration" href="/contact" />
+</BaseLayout>

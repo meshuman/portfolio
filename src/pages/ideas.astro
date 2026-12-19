@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormThanks from '../components/FormThanks.astro';
+---
+<BaseLayout
+  title="Share a Tech Idea | Suman Baral"
+  description="Working on an idea in AI, data, maps or travel tech? Send it to Suman Baral, founder of I.STEM Lab, for an honest first conversation."
+  crumbs={[{ label: 'Share an Idea' }]}
+  schema={{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Share an idea with Suman Baral' }}
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <span class="eyebrow">Share an idea</span>
+      <h1>Have an idea? Let’s talk it through.</h1>
+      <p class="answer">You’ll get an honest reply within five working days, whether you’re a founder, a business or a researcher with an idea.</p>
+      <p class="lead">Good products often start as one person’s question. If you’re working on something in AI, data, maps or travel tech, send it over. I’ll tell you honestly what I think, and whether a call makes sense.</p>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap split" style="align-items:start">
+      <div class="stack">
+        <h2 style="font-size:1.3rem">Who this is for</h2>
+        <ul>
+          <li>Founders with an early idea who want a second opinion</li>
+          <li>Businesses looking for a technology partner</li>
+          <li>Researchers who want to turn their work into a product</li>
+          <li>Anyone with a problem that technology could solve</li>
+        </ul>
+        <h2 style="font-size:1.3rem">What happens next</h2>
+        <ol class="steps">
+          <li><strong>You send an outline</strong> using the form.</li>
+          <li><strong>I read it</strong> and reply within five working days.</li>
+          <li><strong>If there’s a fit,</strong> we set up a 30-minute call.</li>
+          <li><strong>If we go further,</strong> we agree in writing how we’ll work together and protect details.</li>
+        </ol>
+      </div>
+      <div>
+        <p class="notice">Please share an outline only. Don’t send confidential details, code or trade secrets in a first message. Sending an idea doesn’t create a partnership or a confidentiality agreement. If we take things further, we’ll agree in writing how to protect your details before you share them.</p>
+        <form class="form" style="margin-top:20px" data-form data-subject="New idea shared on sumanbaral.com" data-thanks="thanks" method="post" action="#">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name" /></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" /></div>
+          <div class="field"><label for="one">Your idea in one sentence</label><input id="one" name="idea" maxlength="150" required /></div>
+          <div class="field"><label for="problem">The problem it solves, and who has it</label><textarea id="problem" name="problem" required></textarea></div>
+          <div class="field"><label for="stage">Stage</label>
+            <select id="stage" name="stage" required><option value="">Choose one…</option><option>Just an idea</option><option>Prototype</option><option>Early users</option><option>Already earning</option></select></div>
+          <div class="field"><label for="looking">What you’re looking for</label>
+            <select id="looking" name="looking" required><option value="">Choose one…</option><option>Feedback</option><option>Technical partner</option><option>Collaboration</option><option>Other</option></select></div>
+          <div class="field"><label for="link">Website or link (optional)</label><input id="link" name="link" type="url" /></div>
+          <div class="field hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <label class="check"><input type="checkbox" required /> <span>I agree to the <a href="/privacy">privacy policy</a>.</span></label>
+          <div class="btn-row form-actions"><button class="btn" type="submit">Send by email</button><button class="btn btn--ghost" type="button" data-act="whatsapp">Send on WhatsApp</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <FormThanks />
+</BaseLayout>

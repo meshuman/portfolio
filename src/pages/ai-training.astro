@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RelatedArticles from '../components/RelatedArticles.astro';
+import Icon from '../components/Icon.astro';
+import { serviceSchema } from '../data/schema';
+const desc = 'Leadership sessions, department workshops and one-to-one coaching on practical AI. Built on your team’s real tasks, in English or Nepali.';
+const formatIcons = ['users', 'board', 'person', 'route'];
+const formats = [
+  ['Leadership session', 'Heads of departments', 'A shared view of where AI fits, where it doesn’t, and the rules for safe use'],
+  ['Department workshop', 'One team at a time', 'Hands-on practice on the team’s own tasks, plus a prompt guide to keep'],
+  ['One-to-one coaching', 'Individual leaders', 'Help with your own reports, planning or analysis, up to 1.5 hours a session'],
+  ['AI planning support', 'The whole organisation', 'Priority use cases, data rules and a simple rollout plan'],
+];
+const topics = [
+  ['Everyday productivity', 'drafting, summaries, meeting notes and reports'],
+  ['Marketing and promotion', 'content, campaigns and digital promotion'],
+  ['Data and decisions', 'analysing business data and checking AI’s numbers'],
+  ['People and HR', 'job descriptions, interview planning and policy drafts'],
+  ['Research and writing', 'finding, reading and summarising sources'],
+  ['Safe use of company data', 'what can go into an AI tool and what must stay out'],
+];
+const faqs = [
+  ['Do participants need technical skills?', 'No. If you can write an email, you can take part.'],
+  ['Which AI tools do you use?', 'The tools your organisation already has or approves. If you have none yet, I’ll recommend options that keep your data safe.'],
+  ['How long is a session?', 'Leadership sessions usually run a half day. Workshops run a half or full day.'],
+];
+---
+<BaseLayout
+  title="AI Training for Business Leaders in Nepal | Suman Baral"
+  description={desc}
+  crumbs={[{ label: 'AI Training' }]}
+  schema={serviceSchema('AI training for business leaders', desc, '/ai-training')}
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <h1>AI training for business leaders and department heads</h1>
+      <p class="answer">You’ll get practical AI training for business leaders and department heads in Nepal, in person or online, in English or Nepali.</p>
+      <p class="lead">Your team leaves knowing which jobs to hand to AI, which to keep, and how to check what comes back.</p>
+      <div class="btn-row"><a class="btn" href="/contact">Book a training</a><a class="arrow-link" href="/trainings">See the training record</a></div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap reveal split-2">
+      <div>
+        <span class="eyebrow">Who it’s for</span>
+        <h2>Leaders who want AI used well</h2>
+      </div>
+      <ul class="lines">
+        <li>Department heads deciding where AI fits in their team’s work</li>
+        <li>Managers who want their team using AI safely and well</li>
+        <li>HR, marketing, finance and operations teams with repeat tasks</li>
+        <li>Leadership groups planning how to roll AI out across the organisation</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap reveal">
+      <div class="head-row"><div><span class="eyebrow">What I teach</span><h2>Six topics, all on real work</h2></div></div>
+      <div class="cells cells--3">
+        {topics.map(([t, d], i) => (
+          <div class="cell"><span class="cell__num">{String(i + 1).padStart(2, '0')}</span><h3 class="cell__title">{t}</h3><p class="cell__text">{d.charAt(0).toUpperCase() + d.slice(1)}.</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap reveal">
+      <div class="head-row"><div><span class="eyebrow">Formats</span><h2>Pick the format that fits</h2></div></div>
+      <div class="cells cells--2">
+        {formats.map(([f, b, g], i) => (
+          <div class="cell"><span class="cell__icon"><Icon name={formatIcons[i]} /></span><span class="cell__tag">{b}</span><h3 class="cell__title">{f}</h3><p class="cell__text">{g}.</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band band--navy">
+    <div class="wrap reveal">
+      <div class="head-row"><div><span class="eyebrow">How a training runs</span><h2>From first call to finished session</h2></div></div>
+      <div class="cells cells--4">
+        <div class="cell"><span class="cell__num">01</span><h3 class="cell__title">Short survey</h3><p class="cell__text">Your team names the tasks that take the most time.</p></div>
+        <div class="cell"><span class="cell__num">02</span><h3 class="cell__title">Session on real work</h3><p class="cell__text">We practise on those tasks, not textbook examples.</p></div>
+        <div class="cell"><span class="cell__num">03</span><h3 class="cell__title">Take-home kit</h3><p class="cell__text">Every participant keeps a prompt guide and a checklist for checking AI output.</p></div>
+        <div class="cell"><span class="cell__num">04</span><h3 class="cell__title">30-day check</h3><p class="cell__text">A short follow-up shows what stuck and what needs help.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap reveal">
+      <div class="head-row"><div><span class="eyebrow">What makes it different</span><h2>Taught from practice</h2></div></div>
+      <div class="cells cells--4">
+        <div class="cell"><h3 class="cell__title">Daily practice</h3><p class="cell__text">I run I.STEM Lab on AI every day; app development there is now five times faster.</p></div>
+        <div class="cell"><h3 class="cell__title">Built on data</h3><p class="cell__text">I’ve spent 12+ years building data systems, so I teach people to check AI’s facts and figures, not just accept them.</p></div>
+        <div class="cell"><h3 class="cell__title">People stay in charge</h3><p class="cell__text">AI drafts. People decide, check and sign off.</p></div>
+        <div class="cell"><h3 class="cell__title">Bilingual</h3><p class="cell__text">Sessions in English, Nepali or both.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap reveal split-2">
+      <div>
+        <span class="eyebrow">Common questions</span>
+        <h2>Before you book</h2>
+        <a class="arrow-link" href="/faq">More questions answered</a>
+      </div>
+      <div class="faq-list">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <RelatedArticles category="ai" />
+
+  <CtaBand heading="Ready to train your team?" text="Tell me about your team and the tasks that take the most time." label="Book a training" href="/contact" />
+</BaseLayout>

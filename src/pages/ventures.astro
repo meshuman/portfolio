@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RelatedArticles from '../components/RelatedArticles.astro';
+import Icon from '../components/Icon.astro';
+import { ventures, capabilities } from '../data/site';
+const ordered = [...ventures].sort((a, b) => Number(a.year) - Number(b.year));
+import { istemLabSchema } from '../data/schema';
+const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Ventures by Suman Baral', itemListElement: ventures.map((v, i) => ({ '@type': 'ListItem', position: i + 1, name: v.name, url: v.href })) };
+---
+<BaseLayout
+  title="Tech Ventures | Suman Baral, Entrepreneur"
+  description="I.STEM Lab, RCAAS.tech, Botspace.shop, Menukhoi and bidmytrip.ai: technology ventures founded or led by Suman Baral in Nepal."
+  crumbs={[{ label: 'Ventures' }]}
+  schema={[istemLabSchema, itemList]}
+>
+  <section class="page-hero page-hero--plain">
+    <div class="wrap">
+      <span class="eyebrow">Ventures</span>
+      <h1>What I build</h1>
+      <p class="answer">You’ll see the AI-driven products and ventures I’ve led in Nepal since founding I.STEM Lab in 2015.</p>
+    </div>
+  </section>
+
+  <section class="section section--soft section--tight">
+    <div class="wrap reveal">
+      <div class="ventures-list">
+        {ordered.map((v, i) => (
+          <details class="venture" open={i === 0}>
+            <summary>
+              <span class="venture__logo"><img src={v.logo} alt={`${v.name} logo`} loading="lazy" /></span>
+              <span class="venture__title"><span class="venture__name">{v.name}</span><span class="venture__meta">{v.meta}</span></span>
+              <span class="venture__year">{v.year}</span>
+              <span class="venture__toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="venture__panel">
+              <p>{v.text}</p>
+              {v.href && <a class="arrow-link" href={v.href} rel="noopener">{new URL(v.href).host}</a>}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap reveal">
+      <div class="head-row">
+        <div>
+          <span class="eyebrow">Expertise</span>
+          <h2>What building these has given me</h2>
+        </div>
+        <p class="head-note">Skills I bring to client work too.</p>
+      </div>
+      <div class="cells cells--3">
+        {capabilities.map((c) => (
+          <div class="cell">
+            <span class="cell__icon"><Icon name={c.icon} /></span>
+            <h3 class="cell__title">{c.name}</h3>
+            <span class="cell__from">{c.from}</span>
+            <p class="cell__text">{c.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <RelatedArticles category="ventures" soft />
+
+  <CtaBand heading="Have an idea?" text="Most good products start as one person’s problem. If you have one worth solving, I’d like to hear it." />
+</BaseLayout>

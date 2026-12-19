@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Sectors from '../components/Sectors.astro';
+import Gallery from '../components/Gallery.astro';
+import ContactCard from '../components/ContactCard.astro';
+import { timeline, experience, credentials } from '../data/site';
+import { personSchema, istemLabSchema } from '../data/schema';
+const profile = [{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: personSchema }, istemLabSchema];
+---
+<BaseLayout
+  title="About Suman Baral | Tech Entrepreneur and AI Trainer"
+  description="Tech entrepreneur, AI trainer and geomatics engineer. Founder of I.STEM Lab, with 12+ years of data and GIS work for WFP, the World Bank and more."
+  crumbs={[{ label: 'About' }]}
+  schema={profile}
+  ogType="profile"
+>
+  <section class="page-hero">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">About me</span>
+        <h1>About Suman Baral</h1>
+        <p class="answer">You’ll be working with a tech entrepreneur, AI trainer, data professional and geospatial specialist: founder and CEO of I.STEM Lab since 2015, with 12+ years of building data and GIS systems for WFP, the World Bank and a bilateral organization’s programmes. Based in Lalitpur, Nepal.</p>
+        <div class="btn-row"><a class="btn" href="/contact">Get in touch</a><a class="btn btn--ghost" href="#save-contact">Save my contact</a></div>
+        <p class="muted quick-hint">Scan my QR code to add me to your phone. <a href="#save-contact">Jump to the code ↓</a></p>
+      </div>
+      <img class="photo" src="/images/hero-suman.webp" alt="Suman Baral, founder of I.STEM Lab." width="900" height="900" />
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap-narrow stack">
+      <span class="eyebrow">My story</span>
+      <h2>From maps to machines</h2>
+      <p>I started as a geomatics engineer at Kathmandu University, turning maps and field data into decisions. That habit, starting from evidence, has shaped everything since.</p>
+      <p>In 2015 I founded I.STEM Lab. A year later I joined Habitat for Humanity Nepal, where I ran monitoring and evaluation systems, supported strategic planning, worked across disaster risk reduction and response from preparedness to rehabilitation, and presented data-driven decision making to the Asia-Pacific office in Manila. I also began teaching at universities, which I still do.</p>
+      <p>I went back to study and earned an M.Sc. in Geographic Information Science from the University of Salzburg. Then came larger data and mapping work: survey leadership and data analysis for the external evaluation of MLRBP IV, decision-support systems at RIMES, a programme MIS for a bilateral organization’s portfolio, digital land administration for the World Bank, and a food security monitoring system for the World Food Programme.</p>
+      <p>Meanwhile, AI changed how my own company works. We moved I.STEM Lab to AI-first work, and our application development is now five times faster. Today I build products, train leaders, and help organisations use AI with good data and sound judgement.</p>
+    </div>
+  </section>
+
+  <section class="section" id="sectors">
+    <div class="wrap reveal">
+      <div class="head-row">
+        <div>
+          <span class="eyebrow">Sectors</span>
+          <h2>Where I’ve worked</h2>
+        </div>
+        <p class="head-note">Disaster risk reduction, shelter, food security, academia and more.</p>
+      </div>
+      <Sectors />
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <span class="eyebrow">What I believe</span>
+      <h2>Three working rules</h2>
+      <div class="grid grid-3" style="margin-top:32px">
+        <div class="card"><h3>Evidence before tools</h3><p class="muted">Start with the problem and the data, then pick the technology.</p></div>
+        <div class="card"><h3>People stay in charge</h3><p class="muted">AI drafts and analyses; people decide and sign off.</p></div>
+        <div class="card"><h3>Teach what you practise</h3><p class="muted">Everything I teach, my team uses first.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Career timeline</span>
+      <h2>2013 to 2026</h2>
+      <div class="table-wrap" style="margin-top:28px"><table>
+        <thead><tr><th>Year</th><th>Milestone</th></tr></thead>
+        <tbody>{timeline.map(([y, m]) => <tr><td>{y}</td><td>{m}</td></tr>)}</tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <span class="eyebrow">Experience</span>
+      <h2>Roles and organisations</h2>
+      <div class="table-wrap" style="margin-top:28px"><table>
+        <thead><tr><th>Role</th><th>Organisation</th><th>Years</th></tr></thead>
+        <tbody>{experience.map(([r, o, y]) => <tr><td style="white-space:normal;color:var(--ink)">{r}</td><td>{o}</td><td style="white-space:nowrap">{y}</td></tr>)}</tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <span class="eyebrow">Roles and credentials</span>
+        <h2>Education and credentials</h2>
+        <ul>{credentials.map((c) => <li>{c}</li>)}</ul>
+      </div>
+      <div>
+        <span class="eyebrow">Languages</span>
+        <h2>Languages</h2>
+        <p>English (fluent) · Nepali (native)</p>
+        <span class="eyebrow" id="save-contact" style="margin-top:40px">Stay in touch</span>
+        <ContactCard />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="gallery">
+    <div class="wrap reveal">
+      <div class="head-row">
+        <div>
+          <span class="eyebrow">Gallery</span>
+          <h2>Moments and work</h2>
+        </div>
+        <p class="head-note">Sessions, systems and a few people behind them.</p>
+      </div>
+      <h3 class="gallery-label">Sessions and people</h3>
+      <Gallery pick={['ai-training', 'police-training', 'students-group', 'nami-talk', 'field-discussion', 'hero-suman', 'hero-family']} />
+      <h3 class="gallery-label">Systems and maps</h3>
+      <Gallery pick={['data-dashboard', 'satark', 'geo-map']} />
+    </div>
+  </section>
+
+  <CtaBand heading="Want to work together?" text="Tell me about your team or project and I’ll reply within two working days." label="Get in touch" href="/contact" />
+</BaseLayout>
+
+<script>
+  // Jump links to the QR card: scroll, then re-check after lazy images settle, so it always lands on the code.
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#save-contact"]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      const t = document.getElementById('save-contact');
+      if (!t) return;
+      e.preventDefault();
+      const top = () => t.getBoundingClientRect().top + window.scrollY - 100;
+      window.scrollTo({ top: top(), behavior: 'smooth' });
+      let tries = 0;
+      const fix = () => {
+        if (Math.abs(top() - window.scrollY) > 8 && tries++ < 4) window.scrollTo({ top: top(), behavior: 'smooth' });
+        if (tries < 4) setTimeout(fix, 700);
+      };
+      setTimeout(fix, 900);
+      history.replaceState(null, '', '#save-contact');
+    })
+  );
+</script>

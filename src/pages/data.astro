@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RelatedArticles from '../components/RelatedArticles.astro';
+import { serviceSchema } from '../data/schema';
+const desc = 'Monitoring systems, MIS, dashboards and data analysis for programmes and businesses. Built for WFP, a bilateral organization and Habitat for Humanity.';
+const services = [
+  ['Monitoring systems and MIS', 'One place where programme or business data is collected, checked and reported'],
+  ['Dashboards and visualisation', 'Clear charts that answer the questions leaders actually ask'],
+  ['Indicators and frameworks', 'A short list of numbers that show whether work is on track'],
+  ['Data quality and governance', 'Rules for who collects what, how it is checked and who can see it'],
+  ['Monitoring and evaluation', 'Systems that show what’s working, for donors, boards and managers'],
+  ['Data training', 'Teams learn to analyse their own data, with and without AI'],
+  ['Surveys and evaluations', 'Survey design, field data, analysis and reporting for baseline studies and external evaluations'],
+];
+const work = [
+  ['World Food Programme, Nepal', '2025–2026', 'Led the development of a digital food security monitoring system that brings government and programme data together. Built indicators and analytical frameworks covering food security, nutrition, livelihoods and climate.'],
+  ['Bilateral Organization’s Portfolio MEL, Abt Global', '2024–2025', 'Led a programme MIS and data visualisation system for portfolio decisions, and strengthened data governance across programme teams.'],
+  ['British Embassy Kathmandu', '2025', 'Delivered Data and AI training for programmatic data analysis.'],
+  ['Habitat for Humanity Nepal', '2016–2022', 'Ran monitoring, evaluation, accountability and learning systems as central coordinator, supported strategic planning, and built data management tools.'],
+  ['External Evaluation of MLRBP IV', 'Evaluation', 'Led the socio-economic study: data quality, field teams, analysis and the evaluation report.'],
+];
+---
+<BaseLayout
+  title="Data Systems and Analytics | Suman Baral"
+  description={desc}
+  crumbs={[{ label: 'Data and Analytics' }]}
+  schema={serviceSchema('Data systems and analytics', desc, '/data')}
+>
+  <section class="page-hero page-hero--plain">
+    <div class="wrap">
+      <span class="eyebrow">Data and Analytics</span>
+      <h1>Data systems people use to make decisions</h1>
+      <p class="answer">You’ll get monitoring systems, MIS and dashboards that your team can run and trust, built as I have for WFP and a bilateral organization’s portfolio.</p>
+      <p class="lead hero-lead">AI is only as good as the data behind it. Most organisations already collect plenty of data, but it sits in spreadsheets, forms and inboxes, and nobody trusts the totals. I turn scattered records into clear numbers that the people who decide can act on.</p>
+      <div class="btn-row"><a class="btn" href="/contact">Talk about a data project</a><a class="arrow-link" href="/projects">See projects</a></div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap reveal split-2">
+      <div>
+        <span class="eyebrow">What I do</span>
+        <h2>Seven services</h2>
+        <p class="muted">From the first indicator to the handover.</p>
+      </div>
+      <ul class="lines lines--defs">
+        {services.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap reveal">
+      <div class="head-row">
+        <div><span class="eyebrow">Selected work</span><h2>Systems in daily use</h2></div>
+        <a class="arrow-link" href="/projects">All projects</a>
+      </div>
+      <div class="entries">
+        {work.map(([org, period, text]) => (
+          <article class="entry"><span class="entry__period">{period}</span><div><h3 class="entry__title">{org}</h3><p class="entry__text">{text}</p></div></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap reveal">
+      <div class="head-row"><div><span class="eyebrow">How I work</span><h2>How a system gets built</h2></div></div>
+      <div class="cells cells--4">
+        <div class="cell"><span class="cell__num">01</span><h3 class="cell__title">Start with the decision</h3><p class="cell__text">What does the leader need to know, and how often?</p></div>
+        <div class="cell"><span class="cell__num">02</span><h3 class="cell__title">Map the data</h3><p class="cell__text">Find where the numbers come from and where they break.</p></div>
+        <div class="cell"><span class="cell__num">03</span><h3 class="cell__title">Build simply</h3><p class="cell__text">Use tools your team can run without me.</p></div>
+        <div class="cell"><span class="cell__num">04</span><h3 class="cell__title">Hand over</h3><p class="cell__text">Train the people who will keep it running.</p></div>
+      </div>
+      <p class="related">Related: <a href="/ai-training">AI training</a> · <a href="/geospatial">Geospatial and GIS</a> · <a href="/trainings">Training record</a></p>
+    </div>
+  </section>
+
+  <RelatedArticles category="data" />
+
+  <CtaBand heading="Got scattered data?" text="Tell me what decisions you need to make and I’ll tell you what it would take." label="Talk about a data project" href="/contact" />
+</BaseLayout>

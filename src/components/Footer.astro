@@ -1,0 +1,20 @@
+---
+import { footerCols, SITE } from '../data/site';
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><img class="brand__mark" src="/images/brand/suman-mark-sm.png" alt="" width="40" height="43" loading="lazy" /><span>{SITE.name}</span></a>
+        <p class="muted" style="margin-top:12px;max-width:34ch">{SITE.bio}</p>
+      </div>
+      {footerCols.map((c) => (
+        <div>
+          <h4>{c.title}</h4>
+          <ul>{c.links.map((l) => <li><a href={l.href} rel={l.href.startsWith('http') ? 'noopener' : undefined}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <p class="footer-bottom">© {new Date().getFullYear()} {SITE.name} · {SITE.location} · Last updated {SITE.lastUpdated}</p>
+  </div>
+</footer>

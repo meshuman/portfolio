@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+const tel = `+${SITE.whatsapp}`;
+// Android: open the Contacts "new contact" form pre-filled, so no file download is needed.
+const e = encodeURIComponent;
+const androidIntent = `intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;S.name=${e(SITE.name)};S.phone=${e(tel)};S.email=${e(SITE.email)};S.company=${e('I.STEM Lab Pvt. Ltd.')};S.job_title=${e('Founder and CEO')};S.browser_fallback_url=${e(SITE.url + '/suman-baral.vcf')};end`;
+const rows = [
+  { icon: 'phone', label: 'Call', value: '+977 984-1017872', href: `tel:${tel}` },
+  { icon: 'whatsapp', label: 'WhatsApp', value: 'Message me', href: `https://wa.me/${SITE.whatsapp}` },
+  { icon: 'mail', label: 'Email', value: SITE.email, href: `mailto:${SITE.email}` },
+  { icon: 'linkedin', label: 'LinkedIn', value: 'linkedin.com/in/sumanbaral', href: SITE.linkedin },
+  { icon: 'globe', label: 'Website', value: SITE.url.replace('https://', ''), href: SITE.url },
+  { icon: 'pin', label: 'Location', value: SITE.location },
+];
+---
+<article class="dcard">
+  <div class="dcard__head">
+    <img class="dcard__photo" src="/images/brand/suman-card.webp" alt="Suman Baral" width="480" height="480" loading="lazy" />
+    <h2 class="dcard__name">{SITE.name}</h2>
+    <p class="dcard__role">Founder and CEO, I.STEM Lab</p>
+    <p class="dcard__sub">Tech entrepreneur · AI trainer · Data and GIS specialist</p>
+  </div>
+  <a class="btn dcard__save" href="/suman-baral.vcf"><Icon name="download" size={20} /> Save to contacts</a>
+  <ul class="dcard__rows">
+    {rows.map((r) => (
+      <li>
+        <Icon name={r.icon} size={22} />
+        <span class="dcard__label">{r.label}</span>
+        {r.href ? <a href={r.href} rel="noopener" target={r.href.startsWith('http') ? '_blank' : undefined}>{r.value}</a> : <span>{r.value}</span>}
+      </li>
+    ))}
+  </ul>
+</article>
+<script is:inline define:vars={{ androidIntent }}>
+  if (/Android/i.test(navigator.userAgent)) document.querySelectorAll('.dcard__save').forEach(function (a) { a.setAttribute('href', androidIntent); });
+</script>

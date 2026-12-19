@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faq } from '../data/site';
+import { faqSchema } from '../data/schema';
+const schema = faqSchema();
+---
+<BaseLayout
+  title="Frequently Asked Questions | Suman Baral"
+  description="Answers about Suman Baral’s AI training, data and GIS services, ventures, languages, locations and how to get in touch."
+  crumbs={[{ label: 'FAQ' }]}
+  schema={schema}
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <span class="eyebrow">FAQ</span>
+      <h1>Frequently asked questions</h1>
+      <p class="lead">Short answers to the questions people ask most.</p>
+    </div>
+  </section>
+  <section class="section section--soft">
+    <div class="wrap-narrow">
+      {faq.map((g) => (
+        <div style="margin-bottom:40px">
+          <h2 style="font-size:1.3rem">{g.group}</h2>
+          {g.items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+        </div>
+      ))}
+    </div>
+  </section>
+  <CtaBand heading="Still have a question?" text="Ask me directly. I reply within two working days." label="Get in touch" href="/contact" />
+</BaseLayout>

@@ -1,0 +1,95 @@
+---
+// Rotating vector globe. Land shapes: Natural Earth via world-atlas (public domain), drawn with d3-geo.
+---
+<div class="globe" role="img" aria-label="Rotating globe. A pin marks Lalitpur, Nepal, labelled I am here">
+  <canvas class="globe__canvas" width="920" height="920"></canvas>
+</div>
+<script>
+  import { geoOrthographic, geoPath, geoGraticule10 } from 'd3-geo';
+  import { feature } from 'topojson-client';
+  import land110 from 'world-atlas/land-110m.json';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('.globe__canvas');
+  const ctx = canvas?.getContext('2d');
+  if (canvas && ctx) {
+    const size = canvas.width;
+    const land = feature(land110 as any, (land110 as any).objects.land);
+    const grat = geoGraticule10();
+    const lalitpur: [number, number] = [85.32, 27.67];
+    const proj = geoOrthographic().translate([size / 2, size / 2]).scale(size / 2 - 14).clipAngle(90).rotate([-lalitpur[0], -18, 0]);
+    const path = geoPath(proj, ctx);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sphere = { type: 'Sphere' } as const;
+
+    const draw = (lon: number, t: number) => {
+      proj.rotate([-lon, -18, 0]);
+      ctx.clearRect(0, 0, size, size);
+      // atmosphere glow
+      const g = ctx.createRadialGradient(size / 2, size / 2, size * 0.42, size / 2, size / 2, size * 0.5);
+      g.addColorStop(0, 'rgba(134,201,240,0.0)'); g.addColorStop(0.9, 'rgba(134,201,240,0.12)'); g.addColorStop(1, 'rgba(134,201,240,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, size, size);
+      // ocean
+      ctx.beginPath(); path(sphere); ctx.fillStyle = '#1a2b50'; ctx.fill();
+      // graticule
+      ctx.beginPath(); path(grat); ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1.2; ctx.stroke();
+      // land
+      ctx.beginPath(); path(land as any); ctx.fillStyle = '#e5e5e5'; ctx.fill();
+      ctx.strokeStyle = 'rgba(20,33,61,0.55)'; ctx.lineWidth = 1; ctx.stroke();
+      // rim
+      ctx.beginPath(); path(sphere); ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2; ctx.stroke();
+      // Lalitpur marker, only while on the visible side
+      const vis = (d3dist(lalitpur, [lon, 18])) < Math.PI / 2;
+      const p = proj(lalitpur);
+      if (vis && p) {
+        const pulse = (t % 2000) / 2000;
+        ctx.beginPath(); ctx.arc(p[0], p[1], 10 + pulse * 30, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(47,150,216,${0.7 * (1 - pulse)})`; ctx.lineWidth = 3; ctx.stroke();
+        ctx.beginPath(); ctx.arc(p[0], p[1], 10, 0, Math.PI * 2); ctx.fillStyle = '#0277bd'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+
+        // "I am here" callout: fixed top right, joined to the pin by an elbow line
+        const bx = 560, by = 30, bw = 330, bh = 104, my = by + bh / 2;
+        const a = Math.max(0, Math.min(1, (bx - p[0]) / 60));
+        if (a > 0) {
+          ctx.globalAlpha = a;
+          ctx.beginPath(); ctx.moveTo(p[0], p[1] - 16); ctx.lineTo(p[0], my); ctx.lineTo(bx, my);
+          ctx.strokeStyle = '#2f96d8'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.stroke();
+          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 10); ctx.fill();
+          ctx.fillStyle = '#2f96d8'; ctx.fillRect(bx, by + 14, 6, bh - 28);
+          ctx.fillStyle = '#14213d'; ctx.font = '700 38px Poppins, sans-serif'; ctx.textBaseline = 'alphabetic';
+          ctx.fillText('I am here', bx + 30, by + 46);
+          ctx.fillStyle = '#5b6479'; ctx.font = '500 22px "Work Sans", sans-serif';
+          ctx.fillText('Lalitpur, Nepal', bx + 30, by + 80);
+          ctx.globalAlpha = 1;
+        }
+      }
+    };
+    const rad = Math.PI / 180;
+    const d3dist = (a: [number, number], b: [number, number]) => {
+      const [l1, p1] = [a[0] * rad, a[1] * rad], [l2, p2] = [b[0] * rad, b[1] * rad];
+      return Math.acos(Math.min(1, Math.sin(p1) * Math.sin(p2) + Math.cos(p1) * Math.cos(p2) * Math.cos(l1 - l2)));
+    };
+
+    let lon = lalitpur[0];
+    draw(lon, 500);
+    if (!reduce) {
+      // Only animate while the globe is on screen and the tab is visible, at a steady 40 fps cap.
+      let raf = 0, last = 0, onScreen = false;
+      const frame = 1000 / 40;
+      const loop = (now: number) => {
+        raf = requestAnimationFrame(loop);
+        const dt = now - last;
+        if (dt < frame) return;
+        last = now;
+        lon = (lon + Math.min(dt, 100) * 0.012) % 360;
+        draw(lon, now);
+      };
+      const sync = () => {
+        const run = onScreen && !document.hidden;
+        if (run && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
+        else if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
+      };
+      new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; sync(); }, { rootMargin: '80px' }).observe(canvas);
+      document.addEventListener('visibilitychange', sync);
+    }
+  }
+</script>

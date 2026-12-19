@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RelatedArticles from '../components/RelatedArticles.astro';
+import { serviceSchema } from '../data/schema';
+const desc = 'GIS, remote sensing and spatial decision-support systems for disaster risk, agriculture and land in Nepal and the region.';
+const services = [
+  ['Hazard and suitability mapping', 'Where landslides are likely; where a crop, site or facility fits best'],
+  ['Remote sensing analysis', 'Land use change, heat, vegetation and air quality from satellite data, using Google Earth Engine'],
+  ['Decision-support systems', 'Map-based tools that help agencies plan and respond'],
+  ['Web GIS and spatial databases', 'Online maps and data that teams can update and share'],
+  ['Reality capture', '3D models and virtual tours of real places, through RCAAS.tech'],
+  ['GIS training', 'Courses for staff, students and government teams'],
+];
+const work = [
+  ['RIMES, Bangkok (2024–2025)', 'Built spatial decision-support systems for agriculture, disaster risk management and transport, and trained government institutions. As GIS Developer, I worked on Satark, Nepal’s central decision support system for disaster risk on the BIPAD Portal.'],
+  ['World Bank, Nepal (2025)', 'Provided technical assistance for the digital transformation of land administration services.'],
+  ['Habitat for Humanity Nepal (after the 2015 earthquake)', 'Built a location- and image-based mobile data collection system linked to a web GIS project management system, so managers could track reconstruction progress and quality on live maps. Presented at FIG Working Week 2017 in Helsinki.'],
+  ['University teaching (2016–present)', 'Web GIS, spatial databases and geospatial technology at Kathmandu University, Nepal Open University and Pokhara University.'],
+];
+---
+<BaseLayout
+  title="GIS and Remote Sensing in Nepal | Suman Baral"
+  description={desc}
+  crumbs={[{ label: 'Geospatial and GIS' }]}
+  schema={serviceSchema('GIS and remote sensing', desc, '/geospatial')}
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <span class="eyebrow">Geospatial and GIS</span>
+      <h1>Maps and satellite data for better decisions</h1>
+      <p class="answer">You’ll get GIS, remote sensing and spatial decision-support analysis that shows where to act, from a geomatics engineer working in Nepal and the region.</p>
+      <p class="lead">Where something happens matters as much as what happens. A landslide, a failing harvest or a growing city all have a location, and satellite data can show the pattern years before it’s obvious on the ground. I’ve worked with maps and satellite data since my engineering degree, and I use them to help planners act on evidence.</p>
+      <div class="btn-row"><a class="btn" href="/contact">Talk about a GIS project</a></div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <span class="eyebrow">What I do</span>
+      <h2>Six services</h2>
+      <div class="table-wrap" style="margin-top:28px"><table>
+        <thead><tr><th>Service</th><th>Typical use</th></tr></thead>
+        <tbody>{services.map(([s, d]) => <tr><td style="color:var(--ink);font-weight:500;white-space:normal">{s}</td><td>{d}</td></tr>)}</tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Selected work</span>
+      <h2>Maps that planners use</h2>
+      <div class="grid grid-2" style="margin-top:32px">
+        {work.map(([t, d]) => <div class="card"><h3>{t}</h3><p class="muted">{d}</p></div>)}
+      </div>
+      <p style="margin-top:24px"><a class="arrow-link" href="/research">Research and teaching</a></p>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap-narrow">
+      <span class="eyebrow">Where AI fits</span>
+      <h2>GIS plus AI</h2>
+      <p class="lead">I now combine GIS with AI: machine learning on satellite data, and AI assistants that help teams query maps and reports in plain language. The maps still need ground truth and expert review, and I build both into every project.</p>
+      <p>Related: <a href="/data">Data and Analytics</a> · <a href="/ai-training">AI training</a> · <a href="/projects">Projects</a></p>
+    </div>
+  </section>
+
+  <RelatedArticles category="geospatial" />
+
+  <CtaBand heading="Need a map that answers a question?" text="Tell me the decision and the place, and I’ll tell you what the data can show." label="Talk about a GIS project" href="/contact" />
+</BaseLayout>
