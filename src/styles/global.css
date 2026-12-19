@@ -146,7 +146,7 @@ mark { background: linear-gradient(transparent 60%, var(--mark) 60%); color: inh
 .page-hero { padding: clamp(36px, 5vw, 64px) 0 clamp(32px, 4vw, 48px); }
 .page-hero h1 { margin-bottom: .6em; }
 .hero { position: relative; background: var(--bg); padding: clamp(28px, 4vw, 56px) 0 clamp(64px, 8vw, 104px); }
-.hero__grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
 .hero-links { display: flex; align-items: center; flex-wrap: wrap; gap: 28px; margin-top: 32px; }
 .text-link { color: var(--ink); font-size: .9rem; font-weight: 500; }
 .text-link::after { content: ' ›'; color: var(--orange); }
@@ -254,11 +254,12 @@ details p { margin: 12px 0 0; color: var(--ink-soft); }
 .hero-h1__lead::before { content: ''; width: 36px; height: 2px; background: var(--orange); border-radius: 2px; flex: none; }
 .hero-h1__lead em { font-style: normal; color: var(--accent-2); }
 .typed { display: block; color: var(--ink); min-height: 1.2em; }
-@media (max-width: 440px) { .typed { min-height: 2.4em; } }
+@media (min-width: 901px) { .typed { height: 1.1em; min-height: 0; } }
+@media (max-width: 900px) { .typed { height: 2.2em; min-height: 0; } }
 .typed__caret { display: inline-block; width: 3px; height: .85em; margin-left: 5px; vertical-align: -.04em; background: var(--orange); animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .typed__caret { display: none; } }
-@media (min-width: 441px) { .typed.is-typing { white-space: nowrap; } }
+@media (min-width: 901px) { .typed.is-typing { white-space: nowrap; } }
 
 /* Hero text rhythm */
 .hero .answer { font-size: 1.2rem; line-height: 1.6; font-weight: 400; color: var(--ink); margin: 0 0 12px; max-width: 46ch; }
@@ -445,8 +446,6 @@ h2 { margin-bottom: .6em; }
 /* Scroll performance: skip rendering work for sections far below the viewport */
 main > .section, main > .band { content-visibility: auto; contain-intrinsic-size: auto 720px; }
 .site-header { transform: translateZ(0); }
-.reveal { will-change: opacity, transform; }
-.reveal.is-in { will-change: auto; }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 800px) {
@@ -774,7 +773,7 @@ details.venture > summary::after, details.venture[open] > summary::after { conte
 .collage > * { z-index: 1; }
 .collage .c-badge { position: absolute; right: 2%; bottom: 14%; left: auto; top: auto; z-index: 2; display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 12px 30px -14px rgba(20,33,61,.4); font: 600 .82rem var(--font-display); color: var(--ink); white-space: nowrap; }
 .c-badge__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 4px rgba(2,119,189,.16); }
-.hero .hero-h1 { font-size: clamp(2.1rem, 4.2vw, 3.4rem); }
+.hero .hero-h1 { font-size: clamp(2.1rem, 4.2vw, 3.2rem); }
 @media (max-width: 720px) { .collage .c-badge { right: 0; bottom: 6%; font-size: .75rem; padding: 8px 13px; } .collage::after { display: none; } }
 
 /* Training outline tabs */
