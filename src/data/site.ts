@@ -108,7 +108,7 @@ export const ventures = [
 
 export const timeline = [
   ['2025–2026', 'Led bidmytrip.ai; Programme Policy Officer, World Food Programme'],
-  ['2025', 'Land administration specialist, World Bank; AI trainings for TAAN, One Heart Worldwide and the British Embassy Kathmandu'],
+  ['2025', 'Land administration specialist, World Bank; AI trainings for TAAN, One Heart Worldwide and, through Abt Global, the British Embassy Kathmandu'],
   ['2024', 'GIS Specialist, RIMES; Senior Data Specialist, a bilateral organization’s Portfolio MEL'],
   ['2023', 'M.Sc. Geographic Information Science, University of Salzburg; generative AI training for Kathmandu Forestry College'],
   ['2019', 'Data-driven decision making session at Habitat for Humanity’s Asia-Pacific office, Manila'],
@@ -142,7 +142,7 @@ export const credentials = [
 export const trainings = [
   ['2026', 'Digital Tourism Promotion and AI (2 trainings)', 'SOTTO Nepal'],
   ['2026', 'Meaningful Tourism and AI', 'Tourism leaders and professionals'],
-  ['2025', 'Data and AI for Programmatic Data Analysis', 'British Embassy Kathmandu'],
+  ['2025', 'Data and AI for Programmatic Data Analysis', 'British Embassy Kathmandu, through Abt Global'],
   ['2025', 'AI Literacy 101: From Prompts to Productivity', 'One Heart Worldwide'],
   ['2025', 'Digital Tourism Promotion and AI (2 trainings)', 'Trekking Agencies’ Association of Nepal (TAAN)'],
   ['2025', 'Digital Tourism Promotion and AI', 'TAAN Gandaki'],
