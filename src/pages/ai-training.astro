@@ -20,10 +20,44 @@ const topics = [
   ['Research and writing', 'finding, reading and summarising sources'],
   ['Safe use of company data', 'what can go into an AI tool and what must stay out'],
 ];
+const outline = [
+  {
+    key: 'general', tab: 'General members', who: 'Staff across the organisation', title: 'Use AI safely in everyday work',
+    goal: 'Everyone on the team can hand routine writing and analysis to AI, and check what comes back.',
+    meta: '1–2 days · hands-on · one team at a time',
+    learn: ['What AI can and cannot do, in plain words', 'How to write a prompt that gets a usable first draft', 'How to speed up emails, summaries, meeting notes and reports', 'How to spot mistakes and made-up facts in AI output', 'What company and client data must never go into an AI tool'],
+    covered: ['AI basics without jargon', 'Prompting that works: task, context, format', 'Practice on your own team’s tasks', 'Checking and correcting AI output', 'Safe use of data'],
+    leave: ['A prompt guide for your team’s tasks', 'A checklist for checking AI output', 'Three tasks to try in the following week'],
+  },
+  {
+    key: 'mid', tab: 'Mid-level managers', who: 'Team leads and supervisors', title: 'Lead your team’s use of AI',
+    goal: 'Managers decide which team tasks go to AI, set simple rules, and review AI-assisted work with confidence.',
+    meta: '1–2 days · workshop · one department at a time',
+    learn: ['How to sort team tasks into AI, human or both', 'How to build reports, plans and follow-ups with AI', 'How to review AI-assisted work from your team', 'How to set ground rules for data and sign-off', 'How to coach people who are unsure or over-reliant'],
+    covered: ['Mapping your team’s tasks', 'Workflows for reporting, planning and meeting follow-up', 'Reviewing AI-assisted work', 'Team ground rules', 'Coaching and change in the team'],
+    leave: ['A map of your team’s tasks for AI', 'A shared prompt library to start from', 'A one-page set of team ground rules'],
+  },
+  {
+    key: 'leaders', tab: 'Business leaders and managers', who: 'Department heads and senior managers', title: 'Turn AI into results in your department',
+    goal: 'Leaders pick the use cases that pay off, check the numbers behind them, and measure whether AI is working.',
+    meta: 'Half day to 1 day · leadership workshop',
+    learn: ['How to find and score use cases with a real payoff', 'How to analyse business data with AI and check its figures', 'Examples from marketing, HR, finance and operations', 'How to measure time saved and quality gained', 'How to judge and approve AI tools and vendors'],
+    covered: ['Where AI pays off: scoring use cases', 'Data and decisions: analysis and checking numbers', 'Department workflows: marketing, HR, finance, operations', 'Measuring results', 'Choosing and approving tools'],
+    leave: ['A shortlist of three priority use cases, each with an owner', 'A simple sheet to measure results', 'A checklist for approving AI tools'],
+  },
+  {
+    key: 'csuite', tab: 'C-suite', who: 'CEOs, directors and board members', title: 'Set the direction, rules and pace for AI',
+    goal: 'Executives understand what AI can do for the organisation today, and decide the rules, budget and rollout.',
+    meta: '2–3 hour briefing, or half day with planning',
+    learn: ['What AI can and cannot do for strategy today, without hype', 'Where it helps your sector and where it adds risk', 'How to govern data, accountability and quality', 'How to weigh build, buy and pilot decisions and budgets', 'How to lead adoption: culture, skills and the first 90 days'],
+    covered: ['A no-hype briefing on the AI landscape', 'Opportunities and risks for your organisation', 'Governance: policy, data rules, accountability', 'Investment and rollout: build, buy, pilot', 'Leading adoption'],
+    leave: ['An outline for your AI policy', 'A 90-day rollout plan', 'Questions to put to vendors and to your own teams'],
+  },
+];
 const faqs = [
   ['Do participants need technical skills?', 'No. If you can write an email, you can take part.'],
   ['Which AI tools do you use?', 'The tools your organisation already has or approves. If you have none yet, I’ll recommend options that keep your data safe.'],
-  ['How long is a session?', 'Leadership sessions usually run a half day. Workshops run a half or full day.'],
+  ['How long is a session?', 'Staff and mid-level manager trainings run one to two days. Business leader sessions run half a day to a day. C-suite briefings run two to three hours.'],
 ];
 ---
 <BaseLayout
@@ -56,7 +90,33 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="outline">
+    <div class="wrap reveal">
+      <div class="head-row"><div><span class="eyebrow">Training outline</span><h2>What each group learns</h2></div><p class="head-note">Choose a group to see the outline. The topics stay the same; the examples change with your work.</p></div>
+      <div class="otabs" role="tablist" aria-label="Training outline by audience">
+        {outline.map((o, i) => <button type="button" role="tab" id={`ot-${o.key}`} aria-controls={`op-${o.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-otab={o.key}>{o.tab}</button>)}
+      </div>
+      {outline.map((o, i) => (
+        <div class="opanel" role="tabpanel" id={`op-${o.key}`} aria-labelledby={`ot-${o.key}`} hidden={i !== 0}>
+          <div class="opanel__intro">
+            <span class="cell__tag">{o.who}</span>
+            <h3>{o.title}</h3>
+            <p>{o.goal}</p>
+            <p class="opanel__meta">{o.meta}</p>
+            <a class="btn" href="/contact">Book this training</a>
+          </div>
+          <div class="opanel__col"><h4>You will learn</h4><ul class="ticks">{o.learn.map((x) => <li>{x}</li>)}</ul></div>
+          <div class="opanel__col"><h4>What the session covers</h4><ol class="steps">{o.covered.map((x) => <li>{x}</li>)}</ol><h4 class="opanel__leave">You leave with</h4><ul class="ticks">{o.leave.map((x) => <li>{x}</li>)}</ul></div>
+        </div>
+      ))}
+      <aside class="tailor">
+        <span class="tailor__label">Tailored to you</span>
+        <p>The content and the hands-on exercises change with your domain and your organisation’s needs. A tourism agency, a development programme, a government office and a hospitality business each practise on their own documents, data and tasks. A short survey before the session decides what goes in.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--soft">
     <div class="wrap reveal">
       <div class="head-row"><div><span class="eyebrow">What I teach</span><h2>Six topics, all on real work</h2></div></div>
       <div class="cells cells--3">
@@ -67,7 +127,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section section--soft">
+  <section class="section">
     <div class="wrap reveal">
       <div class="head-row"><div><span class="eyebrow">Formats</span><h2>Pick the format that fits</h2></div></div>
       <div class="cells cells--2">
@@ -117,3 +177,20 @@ const faqs = [
 
   <CtaBand heading="Ready to train your team?" text="Tell me about your team and the tasks that take the most time." label="Book a training" href="/contact" />
 </BaseLayout>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-otab]'));
+  const show = (k: string, focus = false) => {
+    tabs.forEach((t) => { const on = t.dataset.otab === k; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    document.querySelectorAll<HTMLElement>('.opanel').forEach((p) => { p.hidden = p.id !== 'op-' + k; });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t.dataset.otab!));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length].dataset.otab!, true); }
+    });
+  });
+  const want = new URLSearchParams(location.search).get('audience');
+  if (want && tabs.some((t) => t.dataset.otab === want)) show(want);
+</script>
