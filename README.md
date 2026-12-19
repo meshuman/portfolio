@@ -42,7 +42,7 @@ npm run deploy
 - Domain is `sumanbaral.com` (set in `astro.config.mjs` and `SITE.url`; everything else follows).
 - Forms open the visitor's email app or WhatsApp with the message prefilled (no backend needed).
 - The QR code on the About page points to `https://sumanbaral.com/card`, so it works once the domain is live.
-- Privacy/Terms are drafts and need legal review.
+- Privacy and Terms are final as published; revisit them when the site starts collecting new data.
 - Confirm you may show the client logos and the Satark screenshot.
 - Add more articles as `.md` files in `src/content/insights/`.
 
